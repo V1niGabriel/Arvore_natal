@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nossa Árvore de Natal — Um Presente Exclusivo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            night: { 950: '#061118', 900: '#0c241e', 800: '#1a0f18' },
+            gold: { 200: '#faecc3', 300: '#f5d283', 400: '#e5b95c', 500: '#d4a03e', 600: '#b07d24' },
+            velvet: { 500: '#cf2e44', 600: '#a61c31', 700: '#7a1222' },
+            pine: { 600: '#1f6b4b', 700: '#124732', 800: '#0b2e20' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style id="custom-app-styles">
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #061118;
+      background-image: radial-gradient(ellipse at 50% 0%, #102e25 0%, #061118 55%, #1a0f18 100%);
+      background-attachment: fixed;
+      color: #f8f4ec;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(14, 34, 30, 0.78), rgba(16, 14, 24, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 210, 131, 0.24);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(245, 210, 131, 0.16);
+    }
+
+    .glass-soft {
+      background: rgba(255, 250, 240, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 210, 131, 0.2);
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fff3cf 0%, #f5d283 45%, #d4a03e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5d283 0%, #d4a03e 55%, #b88224 100%);
+      color: #1c1008;
+      box-shadow: 0 8px 24px rgba(212, 160, 62, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(245, 210, 131, 0.48); }
+    .btn-gold:active { transform: translateY(0); }
+    .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-velvet {
+      background: linear-gradient(135deg, #cf2e44 0%, #a61c31 60%, #7d1122 100%);
+      color: #fff8eb;
+      box-shadow: 0 8px 24px rgba(166, 28, 49, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-velvet:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(207, 46, 68, 0.55); }
+
+    .field-dark {
+      background: rgba(8, 22, 20, 0.82);
+      border: 1px solid rgba(245, 210, 131, 0.28);
+      color: #fff8eb;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field-dark:focus {
+      outline: none;
+      border-color: #f5d283;
+      box-shadow: 0 0 0 3px rgba(245, 210, 131, 0.2);
+    }
+    .field-dark::placeholder { color: rgba(245, 232, 208, 0.38); }
+
+    .paper-letter {
+      background: radial-gradient(circle at top right, #fffdf7 0%, #f8f1e1 65%, #f0e4cc 100%);
+      color: #2c1e16;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(180, 140, 80, 0.14);
+      border: 1px solid rgba(212, 160, 62, 0.5);
+    }
+
+    .drop-cap::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.4rem;
+      float: left;
+      line-height: 0.82;
+      padding-right: 0.5rem;
+      padding-top: 0.2rem;
+      color: #a61c31;
+      font-weight: 700;
+    }
+
+    .polaroid {
+      background: #fffdf9;
+      padding: 10px 10px 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: transform 0.3s ease;
+    }
+    .polaroid:hover { transform: scale(1.03) rotate(0deg) !important; z-index: 10; }
+
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #e03c52 0%, #a61c31 55%, #6e0e1c 100%);
+      box-shadow: 0 4px 12px rgba(110, 14, 28, 0.55), inset 0 2px 4px rgba(255, 190, 190, 0.35);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .tree-light {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle var(--dur, 2.4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes starGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(245, 210, 131, 0.8)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 28px rgba(255, 238, 175, 1)); transform: scale(1.06); }
+    }
+    .star-btn {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .star-rays { transform-box: fill-box; transform-origin: center; animation: spinSlow 28s linear infinite; }
+
+    @keyframes sway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(4deg); } 75% { transform: rotate(-4deg); } }
+    .bauble-item { cursor: pointer; transform-box: fill-box; transform-origin: top center; transition: filter 0.3s ease; }
+    .bauble-item:hover { animation: sway 1.3s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(245, 210, 131, 0.95)); }
+    .bauble-opened { filter: drop-shadow(0 0 10px rgba(245, 210, 131, 0.72)); }
+
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .gift-btn { cursor: pointer; animation: floatSoft 3.4s ease-in-out infinite; transition: transform 0.25s ease, filter 0.25s ease; }
+    .gift-btn:hover { transform: translateY(-8px) scale(1.06); filter: drop-shadow(0 12px 22px rgba(245, 210, 131, 0.55)); }
+
+    @keyframes lidFly {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      55% { transform: translateY(-38px) rotate(-14deg); opacity: 1; }
+      100% { transform: translateY(-68px) rotate(-24deg); opacity: 0; }
+    }
+    .lid-fly { animation: lidFly 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: scale(0.97) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .fade-up { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.35s ease; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(6, 17, 24, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 160, 62, 0.45); border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-200">
+
+  <!-- Camadas de Animação: Céu/Neve e Confetes -->
+  <canvas id="skyCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Player de Música Flutuante -->
+  <div id="musicBar" class="hidden fixed top-3 right-3 z-40 glass-panel rounded-full px-3.5 py-2 flex items-center gap-2.5 max-w-[92vw] sm:max-w-md shadow-2xl">
+    <button id="btnAudioToggle" type="button" onclick="AudioManager.toggle()" class="w-8 h-8 rounded-full btn-gold flex items-center justify-center shrink-0" title="Tocar / Pausar">
+      <svg id="svgPause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      <svg id="svgPlay" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div class="min-w-0 flex-1 max-w-[125px] sm:max-w-[165px]">
+      <div class="flex items-center gap-1.5">
+        <span id="audioIndicator" class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse shrink-0"></span>
+        <p id="audioTrackLabel" class="text-[11px] sm:text-xs font-medium text-gold-200 truncate">Melodia de Natal</p>
+      </div>
+    </div>
+    <button type="button" onclick="AudioManager.next()" class="w-7 h-7 rounded-full hover:bg-white/10 text-gold-300 flex items-center justify-center transition shrink-0" title="Próxima faixa">
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+    </button>
+    <div class="hidden sm:flex items-center gap-1.5 pl-1 border-l border-gold-300/20">
+      <input id="audioVol" type="range" min="0" max="1" step="0.05" value="0.5" oninput="AudioManager.setVolume(this.value)" class="w-14 accent-amber-300 cursor-pointer h-1" title="Volume" />
+    </div>
+  </div>
+
+  <!-- Banner de Pré-visualização do Admin -->
+  <div id="previewBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-panel rounded-full px-4 py-2 flex items-center gap-3 border-gold-400/50 shadow-2xl">
+    <span class="text-xs text-gold-200 font-medium">Modo Pré-visualização</span>
+    <button type="button" onclick="exitPreview()" class="px-3 py-1 rounded-full btn-gold text-xs font-semibold">Voltar ao Painel</button>
+  </div>
+
+  <!-- Notificações Toast -->
+  <div id="toastStack" class="fixed bottom-5 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. TELA DE LOGIN                                                      -->
+  <!-- ===================================================================== -->
+  <main id="screenLogin" class="relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div id="loginCard" class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 fade-up relative overflow-hidden">
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 bg-gold-400/15 blur-3xl rounded-full pointer-events-none"></div>
+
+      <div class="flex flex-col items-center text-center mb-7 relative">
+        <div class="w-20 h-20 rounded-full glass-soft border border-gold-300/40 flex items-center justify-center mb-4 shadow-lg">
+          <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L35.5 16.5H46L37.5 23L40.5 33.5L32 27L23.5 33.5L26.5 23L18 16.5H28.5L32 6Z" fill="url(#emblemG)" stroke="#fff4d2" stroke-width="1.2"/>
+            <path d="M32 28L46 48H18L32 28Z" fill="#1f6b4b" stroke="#f5d283" stroke-width="1.5"/>
+            <path d="M32 36L50 56H14L32 36Z" fill="#124732" stroke="#f5d283" stroke-width="1.5"/>
+            <rect x="29.5" y="56" width="5" height="5" rx="1" fill="#d4a03e"/>
+            <defs>
+              <linearGradient id="emblemG" x1="18" y1="6" x2="46" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff5d6"/><stop offset="1" stop-color="#d4a03e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <p class="font-script text-3xl text-gold-300 mb-0.5">Noite Mágica de Natal</p>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-gold-gradient tracking-tight">Nossa Árvore de Natal</h1>
+        <p class="text-xs sm:text-sm text-amber-100/70 mt-2 leading-relaxed">
+          Um presente exclusivo guardado sob as estrelas.<br />Digite seu acesso para entrar.
+        </p>
+      </div>
+
+      <form id="loginForm" class="space-y-4" novalidate>
+        <div>
+          <label for="inputUser" class="block text-xs uppercase tracking-wider text-gold-300/90 font-semibold mb-1.5">Usuário</label>
+          <input id="inputUser" type="text" autocomplete="username" required placeholder="Digite seu usuário"
+            class="w-full field-dark rounded-2xl px-4 py-3 text-sm" />
+        </div>
+
+        <div>
+          <label for="inputPass" class="block text-xs uppercase tracking-wider text-gold-300/90 font-semibold mb-1.5">Senha</label>
+          <div class="relative">
+            <input id="inputPass" type="password" autocomplete="current-password" required placeholder="Digite sua senha"
+              class="w-full field-dark rounded-2xl px-4 py-3 pr-12 text-sm" />
+            <button type="button" id="btnTogglePass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-300/75 hover:text-gold-200 p-1" title="Mostrar ou ocultar senha">
+              <svg id="iconEyeShow" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="iconEyeHide" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="loginFeedback" class="hidden text-xs text-rose-200 bg-rose-950/70 border border-rose-500/35 rounded-xl px-3.5 py-2.5 text-center"></p>
+
+        <button type="submit" id="btnLoginSubmit" class="w-full btn-gold rounded-2xl py-3.5 font-semibold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 mt-2">
+          <span>Entrar na Nossa Noite Mágica</span>
+          <span>✨</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 2. EXPERIÊNCIA DO PRESENTE (CONTA DA PRESENTEADA)                     -->
+  <!-- ===================================================================== -->
+  <section id="screenGift" class="hidden relative z-10 min-h-screen flex flex-col">
+
+    <!-- Abertura -->
+    <div id="viewWelcome" class="min-h-screen flex items-center justify-center p-5 text-center">
+      <div class="max-w-lg w-full glass-panel rounded-[2rem] p-8 sm:p-11 fade-up relative overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-48 bg-gold-400/20 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvet-600/30 border border-velvet-500/40 text-xs text-rose-100 mb-4">
+          <span>🎄</span>
+          <span id="txtWelcomeYear">Natal de 2026</span>
+        </div>
+        <p class="font-script text-4xl sm:text-5xl text-gold-300 mb-1">Feliz Natal,</p>
+        <h2 id="txtWelcomePartner" class="font-serif text-3xl sm:text-5xl font-bold text-gold-gradient mb-5">Meu Amor</h2>
+        <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-gold-300 to-transparent mx-auto mb-5"></div>
+        <p class="text-sm sm:text-base text-amber-100/85 leading-relaxed mb-8">
+          Um presente feito especialmente para você por <span id="txtWelcomeAuthor" class="text-gold-300 font-semibold">Seu Amor</span>.<br />
+          Cada luz, cada bola e cada presente desta árvore guarda um pedacinho da nossa história.
+        </p>
+        <button type="button" onclick="enterMainTree()" class="btn-gold rounded-full px-8 py-4 font-semibold text-base tracking-wide inline-flex items-center gap-2.5 shadow-2xl">
+          <span>Acender Nossa Árvore</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Experiência Principal -->
+    <div id="viewMain" class="hidden flex-1 flex flex-col pb-14">
+      <header class="sticky top-0 z-30 pt-3 pb-2 px-4 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-b from-[#061118]/95 via-[#061118]/75 to-transparent backdrop-blur-sm">
+        <div class="flex items-center gap-2">
+          <span class="font-script text-2xl text-gold-300">Nossa Árvore</span>
+          <span class="text-xs text-gold-200/50 hidden md:inline">•</span>
+          <span id="txtHeaderCouple" class="text-xs font-serif text-amber-100/80 hidden md:inline"></span>
+        </div>
+
+        <div class="flex items-center gap-2 mr-0 sm:mr-56">
+          <nav class="glass-soft rounded-full p-1 flex items-center gap-1">
+            <button type="button" onclick="switchGiftTab('tree')" id="navTree" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition btn-gold">🎄 Árvore</button>
+            <button type="button" onclick="switchGiftTab('time')" id="navTime" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-amber-100/75 hover:text-gold-200">⏳ Nosso Tempo</button>
+            <button type="button" onclick="switchGiftTab('final')" id="navFinal" class="hidden px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-amber-100/75 hover:text-gold-200">✨ Final</button>
+          </nav>
+          <button type="button" onclick="doLogout()" class="glass-soft hover:bg-white/10 px-3 py-1.5 rounded-full text-xs text-amber-100/80 hover:text-gold-200 transition">Sair</button>
+        </div>
+      </header>
+
+      <!-- Aba Árvore -->
+      <div id="tabTree" class="flex-1 flex flex-col items-center px-3 sm:px-6 pt-2 max-w-4xl mx-auto w-full">
+        <div class="glass-panel rounded-2xl px-4 py-2.5 mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs text-amber-100/90 w-full max-w-2xl">
+          <span>🔮 Memórias: <strong id="statOrnaments" class="text-gold-300">0/12</strong></span>
+          <span>🎁 Presentes: <strong id="statGifts" class="text-gold-300">0/3</strong></span>
+          <span>⭐ Carta na estrela: <strong id="statLetter" class="text-gold-300">Fechada</strong></span>
+        </div>
+
+        <p class="text-[11px] sm:text-xs text-gold-200/80 text-center mb-1">
+          ✨ Toque na estrela no topo para ler a carta, nas 12 bolas para reviver memórias e nos presentes abaixo.
+        </p>
+
+        <div class="relative w-full max-w-[540px] mx-auto select-none">
+          <div id="treeSvgWrap" class="w-full"></div>
+        </div>
+
+        <div class="w-full max-w-2xl -mt-5 sm:-mt-7 relative z-20">
+          <div class="text-center mb-3">
+            <span class="inline-block px-3.5 py-1 rounded-full glass-soft text-[11px] uppercase tracking-widest text-gold-300 font-semibold">
+              Embaixo da Árvore • Seus Presentes
+            </span>
+          </div>
+          <div id="giftsGrid" class="flex flex-wrap items-end justify-center gap-4 sm:gap-6 px-2"></div>
+        </div>
+
+        <div id="btnFinalWrap" class="hidden mt-8 fade-up">
+          <button type="button" onclick="openFinalCelebration(true)" class="btn-gold rounded-full px-7 py-3.5 font-semibold text-sm sm:text-base shadow-2xl">
+            ✨ Abrir Nossa Celebração Final
+          </button>
+        </div>
+      </div>
+
+      <!-- Aba Nosso Tempo -->
+      <div id="tabTime" class="hidden flex-1 px-4 pt-4 max-w-3xl mx-auto w-full space-y-6 fade-up">
+        <div class="text-center">
+          <p class="font-script text-3xl sm:text-4xl text-gold-300">Nossa História</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-gold-gradient mt-1">Cada Segundo ao Seu Lado</h2>
+          <p id="txtSinceDate" class="text-xs sm:text-sm text-amber-100/70 mt-1.5"></p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-400/30 text-[11px] text-emerald-300 font-medium mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            JUNTOS HÁ • AO VIVO
+          </div>
+
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+            <div class="glass-soft rounded-2xl p-3"><div id="tYears" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">0</div><div class="text-[10px] uppercase tracking-wider text-amber-100/60 mt-1">Anos</div></div>
+            <div class="glass-soft rounded-2xl p-3"><div id="tMonths" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">0</div><div class="text-[10px] uppercase tracking-wider text-amber-100/60 mt-1">Meses</div></div>
+            <div class="glass-soft rounded-2xl p-3"><div id="tDays" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">0</div><div class="text-[10px] uppercase tracking-wider text-amber-100/60 mt-1">Dias</div></div>
+            <div class="glass-soft rounded-2xl p-3"><div id="tHours" class="font-serif text-2xl sm:text-3xl font-bold text-white">00</div><div class="text-[10px] uppercase tracking-wider text-amber-100/60 mt-1">Horas</div></div>
+            <div class="glass-soft rounded-2xl p-3"><div id="tMins" class="font-serif text-2xl sm:text-3xl font-bold text-white">00</div><div class="text-[10px] uppercase tracking-wider text-amber-100/60 mt-1">Minutos</div></div>
+            <div class="glass-soft rounded-2xl p-3"><div id="tSecs" class="font-serif text-2xl sm:text-3xl font-bold text-rose-300">00</div><div class="text-[10px] uppercase tracking-wider text-amber-100/60 mt-1">Segundos</div></div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-gold-300/15 text-left">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="text-amber-100/80">🎯 Próximo Marco: <strong id="txtMilestoneName" class="text-gold-300">...</strong></span>
+              <span id="txtMilestoneLeft" class="text-gold-200 font-semibold">...</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/40 overflow-hidden border border-gold-300/20">
+              <div id="barMilestone" class="h-full rounded-full bg-gradient-to-r from-velvet-500 via-gold-400 to-gold-200 transition-all duration-700" style="width: 50%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="glass-panel rounded-3xl p-5 flex items-center gap-4">
+            <div id="moonIconWrap" class="w-16 h-16 rounded-2xl bg-[#070d19] border border-gold-300/25 flex items-center justify-center shrink-0"></div>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-gold-300/80 font-semibold">No céu daquele dia</p>
+              <h3 id="txtMoonName" class="font-serif text-lg font-bold text-white mt-0.5">Lua</h3>
+              <p id="txtWeekday" class="text-xs text-amber-100/70 mt-1"></p>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5 flex flex-col justify-center space-y-2.5">
+            <div class="flex items-center justify-between text-sm"><span class="text-amber-100/75">☀️ Total de dias</span><strong id="totDays" class="font-serif text-lg text-gold-300">0</strong></div>
+            <div class="flex items-center justify-between text-sm"><span class="text-amber-100/75">🌙 Total de horas</span><strong id="totHours" class="font-serif text-lg text-gold-300">0</strong></div>
+            <div class="flex items-center justify-between text-sm"><span class="text-amber-100/75">❤️ Total de minutos</span><strong id="totMins" class="font-serif text-lg text-rose-300">0</strong></div>
+          </div>
+        </div>
+
+        <div class="text-center pt-2">
+          <button type="button" onclick="switchGiftTab('tree')" class="btn-gold rounded-full px-7 py-3 text-sm font-semibold">Voltar para Nossa Árvore 🎄</button>
+        </div>
+      </div>
+
+      <!-- Aba Celebração Final -->
+      <div id="tabFinal" class="hidden flex-1 px-4 pt-6 max-w-2xl mx-auto w-full fade-up">
+        <div class="glass-panel rounded-[2rem] p-7 sm:p-10 text-center relative overflow-hidden">
+          <div class="w-24 h-24 mx-auto mb-4 rounded-full glass-soft border border-gold-300/40 flex items-center justify-center shadow-xl text-5xl">🎄</div>
+          <p class="text-xs uppercase tracking-[0.25em] text-gold-300 font-semibold mb-1">Nossa árvore está completa</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gold-gradient mb-5">Feliz Natal, <span id="txtFinalPartner">Meu Amor</span>!</h2>
+          <p id="txtFinalBody" class="text-sm sm:text-base text-amber-100/90 leading-relaxed max-w-lg mx-auto mb-7 whitespace-pre-line"></p>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-gold-300 to-transparent mx-auto mb-4"></div>
+          <p class="text-xs text-amber-100/60">Com todo o meu amor,</p>
+          <p id="txtFinalAuthor" class="font-script text-4xl text-gold-300 mt-1">Seu Amor</p>
+
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="triggerFireworks()" class="btn-gold rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold">✨ Brilhar Novamente</button>
+            <button type="button" onclick="switchGiftTab('tree')" class="glass-soft hover:bg-white/10 rounded-full px-6 py-2.5 text-xs sm:text-sm text-gold-200 transition">Ver Árvore</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. PAINEL ADMIN (ESTÚDIO DE PERSONALIZAÇÃO)                           -->
+  <!-- ===================================================================== -->
+  <section id="screenAdmin" class="hidden relative z-10 min-h-screen pb-20">
+    <header class="sticky top-0 z-30 glass-panel border-x-0 border-t-0 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl btn-gold flex items-center justify-center text-lg">🎄</div>
+        <div>
+          <h1 class="font-serif text-base sm:text-lg font-bold text-gold-200 leading-tight">Painel do Criador</h1>
+          <p id="adminStatusLine" class="text-[11px] text-emerald-300">Pronto para editar</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mr-0 sm:mr-56">
+        <button type="button" onclick="enterPreview()" class="px-3.5 py-2 rounded-xl glass-soft hover:bg-white/10 text-xs font-medium text-gold-200 transition">👁️ Pré-visualizar</button>
+        <button type="button" onclick="goAdminStep(5)" class="px-4 py-2 rounded-xl btn-gold text-xs font-semibold">☁️ Salvar no GitHub</button>
+        <button type="button" onclick="doLogout()" class="px-3 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/30 text-xs text-rose-200 transition">Sair</button>
+      </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 pt-5">
+      <div id="adminTabs" class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar"></div>
+      <div id="adminBody" class="mt-4 glass-panel rounded-3xl p-5 sm:p-8 fade-up"></div>
+
+      <div class="mt-5 flex items-center justify-between gap-3">
+        <button type="button" id="btnAdminPrev" onclick="stepAdmin(-1)" class="px-5 py-2.5 rounded-xl glass-soft hover:bg-white/10 text-xs sm:text-sm text-amber-100 transition">← Anterior</button>
+        <button type="button" id="btnAdminNext" onclick="stepAdmin(1)" class="px-6 py-2.5 rounded-xl btn-gold text-xs sm:text-sm font-semibold">Próxima Etapa →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAIS                                                                -->
+  <!-- ===================================================================== -->
+  <!-- Modal Bola -->
+  <div id="modalBauble" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('modalBauble')">
+    <div class="glass-panel rounded-[2rem] max-w-md w-full p-6 sm:p-7 relative fade-up text-center my-auto">
+      <button type="button" onclick="closeModal('modalBauble')" class="absolute top-4 right-4 w-9 h-9 rounded-full glass-soft hover:bg-white/15 flex items-center justify-center text-gold-200">✕</button>
+      <p id="mBaubleIdx" class="text-[11px] uppercase tracking-widest text-gold-300 font-semibold mb-3">Bola 1 de 12</p>
+      <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 mb-5">
+        <div class="w-8 h-5 bg-gradient-to-b from-gold-200 to-gold-600 rounded-t-md mx-auto -mb-1 relative z-10 border border-gold-200/60"></div>
+        <div id="mBaubleRing" class="w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 shadow-2xl relative overflow-hidden mx-auto">
+          <div class="w-full h-full rounded-full overflow-hidden relative bg-[#0c1a16]">
+            <img id="mBaubleImg" src="" alt="Memória" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 rounded-full pointer-events-none" style="background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 36%, rgba(0,0,0,0.34) 100%);"></div>
+          </div>
+        </div>
+      </div>
+      <h3 id="mBaubleTitle" class="font-serif text-2xl font-bold text-gold-gradient mb-2"></h3>
+      <p id="mBaublePhrase" class="text-sm text-amber-100/85 leading-relaxed italic mb-6"></p>
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="moveBauble(-1)" class="flex-1 glass-soft hover:bg-white/10 rounded-xl py-2.5 text-xs font-medium text-gold-200 transition">← Anterior</button>
+        <button type="button" onclick="moveBauble(1)" class="flex-1 btn-gold rounded-xl py-2.5 text-xs font-semibold">Próxima →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Presente -->
+  <div id="modalGift" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('modalGift')">
+    <div class="max-w-lg w-full my-auto relative fade-up">
+      <button type="button" onclick="closeModal('modalGift')" class="absolute -top-3 -right-2 z-20 w-9 h-9 rounded-full bg-night-950 border border-gold-300/40 text-gold-200 flex items-center justify-center shadow-lg">✕</button>
+      <div id="giftAnimStage" class="glass-panel rounded-3xl p-10 text-center">
+        <div class="relative w-36 h-36 mx-auto mb-4">
+          <div id="giftLidEl" class="w-40 h-10 -ml-2 rounded-xl bg-gradient-to-r from-velvet-600 via-velvet-500 to-velvet-600 border border-gold-300/50 relative z-10 flex items-center justify-center shadow-xl">
+            <div class="w-8 h-full bg-gold-300"></div>
+            <div class="absolute -top-5 text-3xl">🎀</div>
+          </div>
+          <div class="w-36 h-24 rounded-b-2xl bg-gradient-to-b from-velvet-600 to-velvet-700 border border-gold-300/30 relative flex items-center justify-center shadow-2xl">
+            <div class="w-8 h-full bg-gold-400"></div>
+          </div>
+        </div>
+        <p class="font-script text-3xl text-gold-300">Abrindo seu presente...</p>
+      </div>
+      <div id="giftContentStage" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- Modal Carta -->
+  <div id="modalLetter" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="if(event.target===this) closeModal('modalLetter')">
+    <div class="max-w-2xl w-full my-auto relative fade-up">
+      <button type="button" onclick="closeModal('modalLetter')" class="sticky top-2 float-right z-30 w-9 h-9 rounded-full bg-[#3a1f16] text-gold-200 border border-gold-300/40 flex items-center justify-center shadow-lg">✕</button>
+      <div class="paper-letter rounded-2xl sm:rounded-3xl p-6 sm:p-10 relative overflow-hidden border-4 border-double border-[#d4a03e]/50">
+        <div class="text-center mb-6">
+          <div class="text-2xl mb-1">🎄✨🎀✨🎄</div>
+          <p id="mLetterBadge" class="text-[11px] uppercase tracking-[0.25em] text-[#a61c31] font-bold">Carta Guardada na Estrela</p>
+          <h2 class="font-script text-4xl sm:text-5xl text-[#7a1222] mt-1">Para <span id="mLetterPartner">Meu Amor</span>,</h2>
+        </div>
+        <div id="mLetterBody" class="space-y-5 font-serif text-base sm:text-lg leading-relaxed text-[#2c1e16]"></div>
+        <div class="mt-8 pt-6 border-t border-[#d4a03e]/35 flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-[#7a5a3a]">Com todo o meu amor,</p>
+            <p id="mLetterSign" class="font-script text-4xl sm:text-5xl text-[#a61c31] mt-1"></p>
+          </div>
+          <div class="wax-seal w-16 h-16 rounded-full flex items-center justify-center text-gold-200 text-2xl shrink-0">★</div>
+        </div>
+        <div class="mt-7 text-center">
+          <button type="button" onclick="closeModal('modalLetter')" class="btn-velvet rounded-full px-7 py-2.5 text-xs sm:text-sm font-semibold">Guardar no Coração ❤️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmação -->
+  <div id="modalConfirm" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-sm w-full p-6 text-center fade-up">
+      <h3 id="cTitle" class="font-serif text-xl font-bold text-gold-200 mb-2">Confirmar</h3>
+      <p id="cMsg" class="text-sm text-amber-100/80 mb-6"></p>
+      <div class="flex gap-3">
+        <button type="button" id="cBtnNo" class="flex-1 glass-soft rounded-xl py-2.5 text-xs font-medium text-amber-100">Cancelar</button>
+        <button type="button" id="cBtnYes" class="flex-1 btn-gold rounded-xl py-2.5 text-xs font-semibold">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT PRINCIPAL                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 🔐 CONFIGURAÇÃO DE USUÁRIOS E SENHAS (ALTERÁVEL SOMENTE AQUI NO CÓDIGO)
+    // =========================================================================
+    // Para mudar o login da presenteada ou do administrador, edite apenas os
+    // valores abaixo e salve/envie o arquivo index.html para o GitHub.
+    // O usuário não diferencia maiúsculas de minúsculas; a senha diferencia.
+    const CONFIG_ACESSO = Object.freeze({
+      presenteada: Object.freeze({
+        usuario: "meuamor",
+        senha:   "natal2026"
+      }),
+      admin: Object.freeze({
+        usuario: "criador",
+        senha:   "admin2026"
+      })
+    });
+
+    // Dados embutidos automaticamente caso você use "Baixar index.html completo"
+    /* EMBEDDED_DATA_START */
+    const EMBEDDED_DATA = null;
+    /* EMBEDDED_DATA_END */
+
+    let CLEAN_DOC_SNAPSHOT = '';
+
+    const KEYS = {
+      DRAFT: 'arvore_natal_admin_draft_v4',
+      PROGRESS: 'arvore_natal_progresso_v4',
+      GH_SETTINGS: 'arvore_natal_github_cfg_v4'
+    };
+
+    const BAUBLE_PALETTE = [
+      { id: 'ruby',     name: 'Vermelho Rubi',   hex: '#b81d33', ring: 'linear-gradient(135deg,#e0485e,#7a1222)' },
+      { id: 'gold',     name: 'Ouro Champanhe',  hex: '#d4a03e', ring: 'linear-gradient(135deg,#fae29c,#9c6e1c)' },
+      { id: 'emerald',  name: 'Verde Esmeralda', hex: '#1a6b49', ring: 'linear-gradient(135deg,#2fa372,#0d3d29)' },
+      { id: 'midnight', name: 'Azul Meia-Noite', hex: '#1e3a6e', ring: 'linear-gradient(135deg,#3b6bc4,#102040)' },
+      { id: 'rose',     name: 'Rosé Romântico',  hex: '#c76b85', ring: 'linear-gradient(135deg,#e89eb3,#87374e)' },
+      { id: 'silver',   name: 'Prata Neve',      hex: '#92a9bd', ring: 'linear-gradient(135deg,#dce9f5,#5e778f)' }
+    ];
+
+    const BAUBLE_COORDS = [
+      { x: 250, y: 175, r: 23 },
+      { x: 205, y: 235, r: 24 }, { x: 295, y: 235, r: 24 },
+      { x: 168, y: 310, r: 25 }, { x: 250, y: 300, r: 25 }, { x: 332, y: 310, r: 25 },
+      { x: 138, y: 392, r: 26 }, { x: 215, y: 398, r: 26 }, { x: 292, y: 395, r: 26 }, { x: 365, y: 392, r: 26 },
+      { x: 175, y: 482, r: 27 }, { x: 325, y: 482, r: 27 }
+    ];
+
+    function createPlaceholderSvg(emoji, c1, c2, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <defs><radialGradient id="g" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></radialGradient></defs>
+        <rect width="240" height="240" fill="url(#g)"/>
+        <text x="120" y="130" text-anchor="middle" font-size="72">${emoji}</text>
+        <text x="120" y="190" text-anchor="middle" fill="#faecc8" font-family="Georgia,serif" font-size="16">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function createDefaultState() {
+      const presets = [
+        ['✨', '#6e1624', '#2b0810', 'Início', 'Onde tudo começou', 'O momento em que minha vida ganhou um brilho novo ao seu lado.'],
+        ['❤️', '#7a5418', '#332006', 'Sorriso', 'O seu sorriso', 'É sempre a primeira coisa que procuro em qualquer lugar.'],
+        ['🥂', '#164d36', '#082117', 'Brinde', 'Nossas comemorações', 'Cada conquista fica mil vezes melhor quando brindamos juntos.'],
+        ['🌟', '#1d3666', '#0c162e', 'Olhar', 'Um olhar só nosso', 'Aquele segundo de silêncio em que entendemos tudo sem dizer nada.'],
+        ['❄️', '#4e6378', '#1f2b38', 'Abraço', 'Nosso abraço', 'O lugar mais seguro e tranquilo do mundo inteiro.'],
+        ['🎀', '#7a334a', '#36131f', 'Carinho', 'Pequenos detalhes', 'Amo cada gesto seu que torna nossos dias comuns inesquecíveis.'],
+        ['🎄', '#18543b', '#092419', 'Nós Dois', 'Nossa casa', 'Onde você está é sempre o meu lar favorito.'],
+        ['🕯️', '#7d4d16', '#331d05', 'Luz', 'Paz nos dias difíceis', 'Obrigado por segurar minha mão em todas as estações.'],
+        ['🎶', '#5e1726', '#26080f', 'Música', 'Nossa trilha', 'Cada canção especial sempre me lembra de você.'],
+        ['🌙', '#1c2f59', '#0b1326', 'Sonhos', 'Planos de futuro', 'Imaginar os próximos anos ao seu lado é minha parte favorita.'],
+        ['💌', '#783448', '#33121c', 'Amor', 'Gratidão por nós', 'Escolheria você de novo em todas as vidas possíveis.'],
+        ['🎁', '#705116', '#2e1f06', 'Natal', 'Nosso Natal', 'Que este seja mais um de infinitos Natais de mãos dadas.']
+      ];
+
+      return {
+        couple: {
+          authorName: 'Seu Nome',
+          partnerName: 'Meu Amor',
+          startDate: '2023-12-01',
+          year: '2026'
+        },
+        music: {
+          trackIndex: 0,
+          customAudioData: null,
+          customAudioName: ''
+        },
+        ornaments: presets.map((p, idx) => ({
+          id: idx + 1,
+          title: p[4],
+          phrase: p[5],
+          color: BAUBLE_PALETTE[idx % BAUBLE_PALETTE.length].id,
+          photo: createPlaceholderSvg(p[0], p[1], p[2], p[3])
+        })),
+        gifts: [
+          { id: 'g1', type: 'vale', title: 'Um jantar romântico a dois', note: 'Você escolhe o lugar e o dia. Válido para sempre!', photo: '' },
+          { id: 'g2', type: 'bilhete', title: 'Abra quando sentir saudade', note: 'Só queria lembrar que você é a melhor parte de todos os meus dias.', photo: '' },
+          { id: 'g3', type: 'promessa', title: 'Uma viagem inesquecível', note: 'Prometo realizarmos aquela viagem especial e colecionar muitas fotos juntos.', photo: '' }
+        ],
+        letter: {
+          text: 'Quis preparar um presente que não coubesse em uma caixa. Montei esta árvore para guardar nossas memórias e lembrar o quanto você transforma minha vida todos os dias.\n\nObrigado por ser meu porto seguro, meu melhor riso e minha companhia favorita em qualquer lugar.\n\nFeliz Natal, meu amor.',
+          signature: 'Seu Amor',
+          photos: [
+            { src: '', caption: '' },
+            { src: '', caption: '' },
+            { src: '', caption: '' }
+          ]
+        },
+        finalMessage: 'Que esta árvore ilumine o nosso amor o ano inteiro e que venham muitos Natais juntos.',
+        updatedAt: 0
+      };
+    }
+
+    let appData = createDefaultState();
+    let wifeProgress = { openedOrnaments: [], openedGifts: [], letterOpened: false, celebrated: false };
+    let activeRole = null; // 'presenteada' | 'admin' | 'preview'
+    let adminStep = 0;
+    let currentBaubleIdx = 0;
+    let counterTimer = null;
+    let draftDebounceTimer = null;
+    let hasUnpublishedEdits = false;
+    let remoteTimestamp = 0;
+
+    // =========================================================================
+    // CARREGAMENTO DE DADOS (dados.json no GitHub Pages -> EMBEDDED -> localStorage)
+    // =========================================================================
+    function mergeSafeData(base, incoming) {
+      if (!incoming || typeof incoming !== 'object') return base;
+      const out = {
+        ...base,
+        ...incoming,
+        couple: { ...base.couple, ...(incoming.couple || {}) },
+        music: { ...base.music, ...(incoming.music || {}) },
+        letter: { ...base.letter, ...(incoming.letter || {}) }
+      };
+      if (!Array.isArray(out.ornaments) || out.ornaments.length !== 12) out.ornaments = base.ornaments;
+      if (!Array.isArray(out.gifts)) out.gifts = base.gifts;
+      if (!Array.isArray(out.letter.photos)) out.letter.photos = base.letter.photos;
+      while (out.letter.photos.length < 3) out.letter.photos.push({ src: '', caption: '' });
+      return out;
+    }
+
+    async function loadAllData(ignoreLocalDraft = false) {
+      let merged = createDefaultState();
+      remoteTimestamp = 0;
+      hasUnpublishedEdits = false;
+
+      if (EMBEDDED_DATA && typeof EMBEDDED_DATA === 'object') {
+        merged = mergeSafeData(merged, EMBEDDED_DATA);
+        remoteTimestamp = Number(merged.updatedAt || 0);
+      }
+
+      // Carrega ./dados.json hospedado no GitHub Pages (sem cache)
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const resp = await fetch('./dados.json?v=' + Date.now(), { cache: 'no-store' });
+          if (resp.ok) {
+            const remoteJson = await resp.json();
+            if (remoteJson && Number(remoteJson.updatedAt || 0) >= remoteTimestamp) {
+              merged = mergeSafeData(merged, remoteJson);
+              remoteTimestamp = Number(remoteJson.updatedAt || 0);
+            }
+          }
+        } catch (err) {
+          // dados.json ainda não foi publicado — segue com os dados padrão/embutidos
+        }
+      }
+
+      // Verifica rascunho local salvo neste navegador pelo admin
+      if (!ignoreLocalDraft) {
+        try {
+          const draftRaw = localStorage.getItem(KEYS.DRAFT);
+          if (draftRaw) {
+            const draft = JSON.parse(draftRaw);
+            if (draft && Number(draft.updatedAt || 0) > remoteTimestamp) {
+              merged = mergeSafeData(merged, draft);
+              hasUnpublishedEdits = true;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // Carrega progresso da presenteada
+      try {
+        const pRaw = localStorage.getItem(KEYS.PROGRESS);
+        if (pRaw) {
+          const parsed = JSON.parse(pRaw);
+          if (parsed && parsed.data) wifeProgress = parsed.data;
+        }
+      } catch (e) {}
+
+      appData = merged;
+      updateAdminStatusBadge();
+    }
+
+    function persistProgress() {
+      try {
+        localStorage.setItem(KEYS.PROGRESS, JSON.stringify({ version: remoteTimestamp, data: wifeProgress }));
+      } catch (e) {}
+    }
+
+    function updateAdminStatusBadge(customMsg, colorClass) {
+      const el = document.getElementById('adminStatusLine');
+      if (!el) return;
+      if (customMsg) {
+        el.textContent = customMsg;
+        el.className = 'text-[11px] ' + (colorClass || 'text-emerald-300');
+        return;
+      }
+      if (hasUnpublishedEdits) {
+        el.textContent = 'Alterações salvas localmente • Publique em "Salvar no GitHub"';
+        el.className = 'text-[11px] text-amber-300';
+      } else if (remoteTimestamp > 0) {
+        el.textContent = 'Sincronizado com o GitHub Pages ✓';
+        el.className = 'text-[11px] text-emerald-300';
+      } else {
+        el.textContent = 'Pronto para personalizar';
+        el.className = 'text-[11px] text-emerald-300';
+      }
+    }
+
+    function scheduleDraftSave() {
+      hasUnpublishedEdits = true;
+      appData.updatedAt = Date.now();
+      clearTimeout(draftDebounceTimer);
+      draftDebounceTimer = setTimeout(() => saveLocalDraft(true), 300);
+    }
+
+    function saveLocalDraft(silent = true) {
+      clearTimeout(draftDebounceTimer);
+      appData.updatedAt = Date.now();
+      hasUnpublishedEdits = true;
+      try {
+        localStorage.setItem(KEYS.DRAFT, JSON.stringify(appData));
+        updateAdminStatusBadge();
+        if (!silent) showToast('Rascunho salvo neste navegador.', 'success');
+      } catch (e) {
+        updateAdminStatusBadge('Mídia grande para o cache local • Publique direto no GitHub!', 'text-rose-300');
+        if (!silent) showToast('Cache local cheio. Use a aba "Salvar no GitHub" para publicar.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // PERSISTÊNCIA DIRETA NO GITHUB PAGES (API + EXPORTAÇÃO)
+    // =========================================================================
+    function detectGitHubRepoFromUrl() {
+      const host = window.location.hostname || '';
+      const pathParts = (window.location.pathname || '').split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const repo = pathParts.length > 0 ? pathParts[0] : host;
+        return { owner, repo };
+      }
+      return { owner: '', repo: '' };
+    }
+
+    function getGitHubCfg() {
+      const detected = detectGitHubRepoFromUrl();
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEYS.GH_SETTINGS) || '{}');
+        return {
+          owner: saved.owner || detected.owner || '',
+          repo: saved.repo || detected.repo || '',
+          branch: saved.branch || 'main',
+          token: saved.token || ''
+        };
+      } catch (e) {
+        return { owner: detected.owner, repo: detected.repo, branch: 'main', token: '' };
+      }
+    }
+
+    function saveGitHubCfg(cfg) {
+      try {
+        localStorage.setItem(KEYS.GH_SETTINGS, JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    function clearGitHubToken() {
+      const cfg = getGitHubCfg();
+      cfg.token = '';
+      saveGitHubCfg(cfg);
+      const inp = document.getElementById('ghToken');
+      if (inp) inp.value = '';
+      showToast('Token removido deste navegador.', 'info');
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    async function publishToGitHub() {
+      const owner = (document.getElementById('ghOwner')?.value || '').trim();
+      const repo = (document.getElementById('ghRepo')?.value || '').trim();
+      const branch = (document.getElementById('ghBranch')?.value || 'main').trim() || 'main';
+      const token = (document.getElementById('ghToken')?.value || '').trim();
+      const btn = document.getElementById('btnPublishGh');
+      const log = document.getElementById('ghPublishLog');
+
+      if (!owner || !repo || !token) {
+        showToast('Preencha usuário do GitHub, nome do repositório e o Token.', 'error');
+        return;
+      }
+
+      saveGitHubCfg({ owner, repo, branch, token });
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Publicando no GitHub...'; }
+      if (log) { log.classList.remove('hidden'); log.innerHTML = '⏳ Enviando <code>dados.json</code> para o repositório...'; }
+
+      try {
+        appData.updatedAt = Date.now();
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/dados.json`;
+        const headers = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        // Busca o SHA atual caso dados.json já exista
+        let sha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        } else if (getRes.status !== 404) {
+          const errInfo = await getRes.json().catch(() => ({}));
+          throw new Error(errInfo.message || `Erro HTTP ${getRes.status} ao acessar o repositório`);
+        }
+
+        const payload = {
+          message: 'Atualizar conteúdo da Árvore de Natal via Painel Admin',
+          content: utf8ToBase64(JSON.stringify(appData, null, 2)),
+          branch
+        };
+        if (sha) payload.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(payload)
+        });
+
+        if (!putRes.ok) {
+          const errInfo = await putRes.json().catch(() => ({}));
+          throw new Error(errInfo.message || `Erro HTTP ${putRes.status} ao salvar`);
+        }
+
+        remoteTimestamp = appData.updatedAt;
+        hasUnpublishedEdits = false;
+        try { localStorage.setItem(KEYS.DRAFT, JSON.stringify(appData)); } catch (e) {}
+
+        updateAdminStatusBadge('Publicado no GitHub Pages com sucesso ✓', 'text-emerald-300');
+        if (log) {
+          log.innerHTML = '✅ <strong>Salvo no GitHub!</strong> Aguarde cerca de 1 minuto para o GitHub Pages atualizar; depois disso todas as mudanças ficam visíveis em qualquer celular ou computador.';
+        }
+        showToast('Alterações publicadas direto no GitHub! 🚀', 'success');
+      } catch (err) {
+        if (log) {
+          log.innerHTML = `❌ <strong>Não foi possível publicar:</strong> ${escapeHtml(err.message)}. Verifique o usuário, o repositório, a branch e se o Token tem permissão <em>Contents: Read and write</em>.`;
+        }
+        showToast('Falha ao publicar no GitHub. Veja o detalhe na tela.', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '☁️ Salvar direto no GitHub agora'; }
+      }
+    }
+
+    function downloadDadosJson() {
+      appData.updatedAt = Date.now();
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json;charset=utf-8' });
+      triggerDownload(blob, 'dados.json');
+      showToast('dados.json baixado! Envie-o para a mesma pasta do index.html no GitHub.', 'success');
+    }
+
+    function downloadStandaloneHtml() {
+      const copy = JSON.parse(JSON.stringify(appData));
+      copy.updatedAt = Date.now();
+      const safeJson = JSON.stringify(copy).replace(/<\/script>/gi, '<\\/script>');
+      const block = `/* EMBEDDED_DATA_START */\n    const EMBEDDED_DATA = ${safeJson};\n    /* EMBEDDED_DATA_END */`;
+      const pattern = /\/\* EMBEDDED_DATA_START \*\/[\s\S]*?\/\* EMBEDDED_DATA_END \*\//;
+
+      if (!CLEAN_DOC_SNAPSHOT || !pattern.test(CLEAN_DOC_SNAPSHOT)) {
+        showToast('Erro ao gerar o HTML embutido.', 'error');
+        return;
+      }
+
+      const finalHtml = CLEAN_DOC_SNAPSHOT.replace(pattern, () => block);
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      triggerDownload(blob, 'index.html');
+      showToast('index.html completo baixado! Basta substituir no GitHub Pages.', 'success');
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importDadosJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          appData = mergeSafeData(createDefaultState(), parsed);
+          saveLocalDraft(false);
+          renderAdminStep();
+          showToast('Backup importado com sucesso!', 'success');
+        } catch (err) {
+          showToast('Arquivo JSON inválido.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function reloadFromRemote() {
+      askConfirm(
+        'Descartar rascunho local?',
+        'Isso vai apagar as alterações ainda não publicadas neste navegador e recarregar o que está salvo no GitHub Pages.',
+        async () => {
+          try { localStorage.removeItem(KEYS.DRAFT); } catch (e) {}
+          await loadAllData(true);
+          renderAdminStep();
+          showToast('Dados recarregados do servidor.', 'success');
+        }
+      );
+    }
+
+    // =========================================================================
+    // MOTOR DE ÁUDIO AMBIENTE (CAIXINHA DE MÚSICA ORIGINAL + MP3 OPCIONAL)
+    // =========================================================================
+    const AudioManager = {
+      ctx: null,
+      gain: null,
+      playing: false,
+      trackIdx: 0,
+      vol: 0.5,
+      timer: null,
+      step: 0,
+      customAudio: null,
+
+      tracks: [
+        {
+          name: 'Estrela de Inverno',
+          bpmMs: 520,
+          seq: [
+            [523.25, 261.63, 1.5], [659.25, 0, 0.5], [783.99, 0, 1], [659.25, 196.00, 2],
+            [587.33, 293.66, 1.5], [659.25, 0, 0.5], [523.25, 0, 1], [392.00, 196.00, 2],
+            [440.00, 220.00, 1], [523.25, 0, 1], [659.25, 174.61, 1.5], [587.33, 0, 0.5],
+            [523.25, 261.63, 3]
+          ]
+        },
+        {
+          name: 'Lareira Aconchegante',
+          bpmMs: 460,
+          seq: [
+            [392.00, 196.00, 1], [493.88, 0, 1], [587.33, 293.66, 1], [783.99, 0, 1],
+            [659.25, 261.63, 1.5], [587.33, 0, 0.5], [493.88, 196.00, 2],
+            [440.00, 220.00, 1], [523.25, 0, 1], [587.33, 293.66, 1], [493.88, 0, 1],
+            [392.00, 196.00, 3]
+          ]
+        },
+        {
+          name: 'Neve ao Luar',
+          bpmMs: 580,
+          seq: [
+            [659.25, 220.00, 1.5], [587.33, 0, 0.5], [523.25, 0, 1], [493.88, 196.00, 2],
+            [440.00, 174.61, 1.5], [523.25, 0, 0.5], [587.33, 0, 1], [659.25, 261.63, 2],
+            [783.99, 261.63, 1], [659.25, 0, 1], [587.33, 196.00, 1], [523.25, 261.63, 3]
+          ]
+        }
+      ],
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          this.ctx = new AC();
+          this.gain = this.ctx.createGain();
+          this.gain.gain.value = this.vol;
+          this.gain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return true;
+      },
+
+      playBell(freq, durSec, isBass = false) {
+        if (!this.ctx || !freq) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const env = this.ctx.createGain();
+        const env2 = this.ctx.createGain();
+
+        osc.type = isBass ? 'sine' : 'triangle';
+        overtone.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(isBass ? 0.12 : 0.18, now + 0.025);
+        env.gain.exponentialRampToValueAtTime(0.0008, now + durSec * 1.45);
+        env2.gain.value = isBass ? 0.03 : 0.05;
+
+        osc.connect(env);
+        overtone.connect(env2);
+        env2.connect(env);
+        env.connect(this.gain);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + durSec * 1.5);
+        overtone.stop(now + durSec * 1.5);
+      },
+
+      loopSynth() {
+        if (!this.playing) return;
+        const t = this.tracks[this.trackIdx];
+        const [mel, bass, beats] = t.seq[this.step];
+        const ms = beats * t.bpmMs;
+        this.playBell(mel, ms / 1000, false);
+        if (bass) this.playBell(bass, (ms / 1000) * 1.7, true);
+
+        this.step++;
+        if (this.step >= t.seq.length) {
+          this.step = 0;
+          this.trackIdx = (this.trackIdx + 1) % this.tracks.length;
+          this.syncUI();
+        }
+        this.timer = setTimeout(() => this.loopSynth(), ms);
+      },
+
+      start() {
+        document.getElementById('musicBar').classList.remove('hidden');
+        if (this.playing) return;
+
+        if (appData.music.customAudioData) {
+          if (!this.customAudio || this.customAudio.src !== appData.music.customAudioData) {
+            if (this.customAudio) this.customAudio.pause();
+            this.customAudio = new Audio(appData.music.customAudioData);
+            this.customAudio.loop = true;
+          }
+          this.customAudio.volume = this.vol;
+          this.customAudio.play().catch(() => {});
+          this.playing = true;
+          this.syncUI();
+          return;
+        }
+
+        if (!this.ensureCtx()) return;
+        this.trackIdx = Number(appData.music.trackIndex || 0) % this.tracks.length;
+        this.step = 0;
+        this.playing = true;
+        this.syncUI();
+        this.loopSynth();
+      },
+
+      restartWithSettings() {
+        const wasPlaying = this.playing;
+        this.pause();
+        if (this.customAudio) {
+          this.customAudio.pause();
+          this.customAudio = null;
+        }
+        if (wasPlaying) this.start();
+        else this.syncUI();
+      },
+
+      pause() {
+        this.playing = false;
+        clearTimeout(this.timer);
+        if (this.customAudio) this.customAudio.pause();
+        this.syncUI();
+      },
+
+      toggle() {
+        if (this.playing) this.pause();
+        else this.start();
+      },
+
+      next() {
+        clearTimeout(this.timer);
+        if (this.customAudio) { this.customAudio.pause(); this.customAudio = null; }
+        this.trackIdx = (this.trackIdx + 1) % this.tracks.length;
+        this.step = 0;
+        if (this.playing && this.ensureCtx()) this.loopSynth();
+        this.syncUI(true);
+      },
+
+      setVolume(v) {
+        this.vol = parseFloat(v);
+        if (this.gain) this.gain.gain.value = this.vol;
+        if (this.customAudio) this.customAudio.volume = this.vol;
+      },
+
+      syncUI(forceSynth = false) {
+        document.getElementById('svgPause').classList.toggle('hidden', !this.playing);
+        document.getElementById('svgPlay').classList.toggle('hidden', this.playing);
+        document.getElementById('audioIndicator').classList.toggle('animate-pulse', this.playing);
+        const lbl = document.getElementById('audioTrackLabel');
+        if (!forceSynth && appData.music.customAudioData && this.customAudio) {
+          lbl.textContent = appData.music.customAudioName || 'Nossa Música';
+        } else {
+          lbl.textContent = this.tracks[this.trackIdx].name;
+        }
+      }
+    };
+
+    // =========================================================================
+    // ANIMAÇÃO DE CÉU, NEVE E CONFETES
+    // =========================================================================
+    const skyCanvas = document.getElementById('skyCanvas');
+    const skyCtx = skyCanvas.getContext('2d');
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let cw = 0, ch = 0;
+    const starsArr = [], snowArr = [], confettiArr = [];
+
+    function setupSky() {
+      cw = skyCanvas.width = fxCanvas.width = window.innerWidth;
+      ch = skyCanvas.height = fxCanvas.height = window.innerHeight;
+      if (!starsArr.length) {
+        for (let i = 0; i < 65; i++) {
+          starsArr.push({ x: Math.random(), y: Math.random() * 0.65, r: Math.random() * 1.4 + 0.4, p: Math.random() * 6.28, s: Math.random() * 0.02 + 0.008 });
+        }
+        for (let i = 0; i < 105; i++) {
+          const depth = i < 55 ? 0 : (i < 90 ? 1 : 2);
+          snowArr.push({
+            x: Math.random() * cw, y: Math.random() * ch,
+            r: depth === 0 ? Math.random() * 1.4 + 0.6 : (depth === 1 ? Math.random() * 2.4 + 1.4 : Math.random() * 4 + 2.6),
+            vy: depth === 0 ? Math.random() * 0.45 + 0.25 : (depth === 1 ? Math.random() * 0.8 + 0.45 : Math.random() * 1.25 + 0.7),
+            amp: depth === 0 ? 0.3 : (depth === 1 ? 0.65 : 1.05),
+            p: Math.random() * 6.28,
+            op: depth === 1 ? 0.72 : 0.42
+          });
+        }
+      }
+    }
+
+    function burstConfetti(x = window.innerWidth / 2, y = window.innerHeight / 2, qty = 48) {
+      const cols = ['#fff3cf', '#f5d283', '#d4a03e', '#cf2e44', '#ffffff'];
+      for (let i = 0; i < qty; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = Math.random() * 6 + 2;
+        confettiArr.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2.4, sz: Math.random() * 4.5 + 2, col: cols[i % cols.length], life: 1, dec: Math.random() * 0.015 + 0.01 });
+      }
+    }
+
+    function triggerFireworks() {
+      burstConfetti(window.innerWidth * 0.25, window.innerHeight * 0.35, 50);
+      setTimeout(() => burstConfetti(window.innerWidth * 0.75, window.innerHeight * 0.35, 50), 250);
+      setTimeout(() => burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.25, 60), 520);
+    }
+
+    function renderLoop() {
+      skyCtx.clearRect(0, 0, cw, ch);
+      for (const s of starsArr) {
+        s.p += s.s;
+        skyCtx.fillStyle = `rgba(255,244,210,${0.2 + (Math.sin(s.p) + 1) * 0.35})`;
+        skyCtx.beginPath();
+        skyCtx.arc(s.x * cw, s.y * ch, s.r, 0, Math.PI * 2);
+        skyCtx.fill();
+      }
+      for (const f of snowArr) {
+        f.p += 0.015;
+        f.y += f.vy;
+        f.x += Math.sin(f.p) * f.amp;
+        if (f.y > ch + 10) { f.y = -10; f.x = Math.random() * cw; }
+        if (f.x > cw + 10) f.x = -10;
+        if (f.x < -10) f.x = cw + 10;
+        skyCtx.fillStyle = `rgba(245,250,255,${f.op})`;
+        skyCtx.beginPath();
+        skyCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        skyCtx.fill();
+      }
+
+      fxCtx.clearRect(0, 0, cw, ch);
+      for (let i = confettiArr.length - 1; i >= 0; i--) {
+        const p = confettiArr[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life -= p.dec;
+        if (p.life <= 0) { confettiArr.splice(i, 1); continue; }
+        fxCtx.globalAlpha = p.life;
+        fxCtx.fillStyle = p.col;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.sz, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(renderLoop);
+    }
+
+    // =========================================================================
+    // UTILITÁRIOS
+    // =========================================================================
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const stack = document.getElementById('toastStack');
+      const div = document.createElement('div');
+      const cls = type === 'error' ? 'border-rose-400/60' : (type === 'success' ? 'border-emerald-400/50' : 'border-gold-300/50');
+      div.className = `pointer-events-auto glass-panel px-4 py-3 rounded-2xl text-xs sm:text-sm text-amber-50 border ${cls} fade-up shadow-2xl max-w-xs`;
+      div.textContent = msg;
+      stack.appendChild(div);
+      setTimeout(() => { div.style.opacity = '0'; div.style.transition = 'opacity 0.35s'; setTimeout(() => div.remove(), 350); }, 3600);
+    }
+
+    function askConfirm(title, message, onYes) {
+      document.getElementById('cTitle').textContent = title;
+      document.getElementById('cMsg').textContent = message;
+      const m = document.getElementById('modalConfirm');
+      m.classList.remove('hidden');
+      const close = () => m.classList.add('hidden');
+      document.getElementById('cBtnNo').onclick = close;
+      document.getElementById('cBtnYes').onclick = () => { close(); onYes(); };
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function compressPhoto(file, maxSide = 520, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > h && w > maxSide) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else if (h >= w && h > maxSide) { w = Math.round(w * maxSide / h); h = maxSide; }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function calcMoonPhase(dateObj) {
+      const cycle = 2551443;
+      const ref = new Date(Date.UTC(2000, 0, 6, 18, 14, 0));
+      const ratio = (((dateObj.getTime() - ref.getTime()) / 1000) % cycle + cycle) % cycle / cycle;
+      const names = ['Lua Nova', 'Crescente Côncava', 'Quarto Crescente', 'Crescente Gibosa', 'Lua Cheia', 'Minguante Gibosa', 'Quarto Minguante', 'Minguante Côncava'];
+      const idx = Math.floor(((ratio + 0.0625) % 1) * 8);
+      const shapes = [
+        '<circle cx="28" cy="28" r="20" fill="#182230" stroke="#f5d283" stroke-width="1.5"/>',
+        '<circle cx="28" cy="28" r="20" fill="#182230" stroke="#f5d283" stroke-width="1.5"/><path d="M28 8 A20 20 0 0 1 28 48 A12 20 0 0 0 28 8Z" fill="#faecc8"/>',
+        '<circle cx="28" cy="28" r="20" fill="#182230" stroke="#f5d283" stroke-width="1.5"/><path d="M28 8 A20 20 0 0 1 28 48 Z" fill="#faecc8"/>',
+        '<circle cx="28" cy="28" r="20" fill="#faecc8" stroke="#f5d283" stroke-width="1.5"/><path d="M28 8 A20 20 0 0 0 28 48 A10 20 0 0 1 28 8Z" fill="#182230"/>',
+        '<circle cx="28" cy="28" r="20" fill="#faecc8" stroke="#f5d283" stroke-width="1.5"/>',
+        '<circle cx="28" cy="28" r="20" fill="#faecc8" stroke="#f5d283" stroke-width="1.5"/><path d="M28 8 A20 20 0 0 1 28 48 A10 20 0 0 0 28 8Z" fill="#182230"/>',
+        '<circle cx="28" cy="28" r="20" fill="#182230" stroke="#f5d283" stroke-width="1.5"/><path d="M28 8 A20 20 0 0 0 28 48 Z" fill="#faecc8"/>',
+        '<circle cx="28" cy="28" r="20" fill="#182230" stroke="#f5d283" stroke-width="1.5"/><path d="M28 8 A20 20 0 0 0 28 48 A12 20 0 0 1 28 8Z" fill="#faecc8"/>'
+      ];
+      return { name: names[idx], svg: `<svg viewBox="0 0 56 56" class="w-12 h-12">${shapes[idx]}</svg>` };
+    }
+
+    // =========================================================================
+    // LOGIN E LOGOUT
+    // =========================================================================
+    function bindLoginEvents() {
+      const form = document.getElementById('loginForm');
+      const userInp = document.getElementById('inputUser');
+      const passInp = document.getElementById('inputPass');
+      const btnEye = document.getElementById('btnTogglePass');
+
+      btnEye.addEventListener('click', () => {
+        const show = passInp.type === 'password';
+        passInp.type = show ? 'text' : 'password';
+        document.getElementById('iconEyeShow').classList.toggle('hidden', show);
+        document.getElementById('iconEyeHide').classList.toggle('hidden', !show);
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = userInp.value.trim().toLowerCase();
+        const p = passInp.value.trim();
+        const fb = document.getElementById('loginFeedback');
+        const card = document.getElementById('loginCard');
+
+        if (!u || !p) {
+          fb.textContent = 'Preencha usuário e senha para continuar ✨';
+          fb.classList.remove('hidden');
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+          return;
+        }
+
+        const uPres = CONFIG_ACESSO.presenteada.usuario.trim().toLowerCase();
+        const pPres = CONFIG_ACESSO.presenteada.senha.trim();
+        const uAdm = CONFIG_ACESSO.admin.usuario.trim().toLowerCase();
+        const pAdm = CONFIG_ACESSO.admin.senha.trim();
+
+        if (u === uPres && p === pPres) {
+          fb.classList.add('hidden');
+          activeRole = 'presenteada';
+          AudioManager.start();
+          openGiftScreen(false);
+          return;
+        }
+
+        if (u === uAdm && p === pAdm) {
+          fb.classList.add('hidden');
+          activeRole = 'admin';
+          AudioManager.start();
+          openAdminScreen();
+          return;
+        }
+
+        fb.textContent = 'Usuário ou senha incorretos. Verifique e tente novamente ✨';
+        fb.classList.remove('hidden');
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      });
+    }
+
+    function doLogout() {
+      clearInterval(counterTimer);
+      activeRole = null;
+      document.getElementById('screenGift').classList.add('hidden');
+      document.getElementById('screenAdmin').classList.add('hidden');
+      document.getElementById('previewBar').classList.add('hidden');
+      document.getElementById('screenLogin').classList.remove('hidden');
+      document.getElementById('inputPass').value = '';
+      document.getElementById('loginFeedback').classList.add('hidden');
+      document.getElementById('inputUser').focus();
+    }
+
+    // =========================================================================
+    // ÁRVORE SVG + EXPERIÊNCIA DO PRESENTE
+    // =========================================================================
+    function renderTreeSvg() {
+      const wrap = document.getElementById('treeSvgWrap');
+      const lights = [
+        [250,130],[230,155],[272,158],[215,192],[285,196],[248,215],
+        [182,255],[235,260],[268,258],[320,255],[195,282],[305,282],
+        [145,335],[202,338],[250,348],[298,340],[355,335],[165,362],
+        [232,368],[275,365],[335,362],[118,418],[175,425],[252,432],
+        [328,425],[382,418],[148,452],[212,456],[288,456],[352,452],
+        [102,498],[142,512],[215,515],[250,502],[285,515],[358,512],[398,498]
+      ];
+      const lCols = ['#fff5cc', '#f5d283', '#ffbf69', '#ffe8a3'];
+      const lightsSvg = lights.map(([lx, ly], i) => `
+        <g class="tree-light" style="--dur:${(1.8 + (i % 5) * 0.4).toFixed(2)}s;--delay:${((i % 7) * 0.32).toFixed(2)}s">
+          <circle cx="${lx}" cy="${ly}" r="7" fill="${lCols[i % lCols.length]}" opacity="0.22"/>
+          <circle cx="${lx}" cy="${ly}" r="3" fill="${lCols[i % lCols.length]}"/>
+        </g>`).join('');
+
+      let clips = '', baubles = '';
+      appData.ornaments.forEach((o, i) => {
+        const pos = BAUBLE_COORDS[i];
+        const pal = BAUBLE_PALETTE.find(c => c.id === o.color) || BAUBLE_PALETTE[0];
+        const opened = wifeProgress.openedOrnaments.includes(o.id);
+        const cid = `clipB_${o.id}`;
+        clips += `<clipPath id="${cid}"><circle cx="${pos.x}" cy="${pos.y}" r="${pos.r - 3.5}"/></clipPath>`;
+        baubles += `
+          <g class="bauble-item ${opened ? 'bauble-opened' : ''}" onclick="openBauble(${i})">
+            <line x1="${pos.x}" y1="${pos.y - pos.r - 10}" x2="${pos.x}" y2="${pos.y - pos.r}" stroke="#f5d283" stroke-width="1.4"/>
+            <rect x="${pos.x - 5}" y="${pos.y - pos.r - 4}" width="10" height="6" rx="2" fill="url(#gGold)"/>
+            <circle cx="${pos.x}" cy="${pos.y}" r="${pos.r}" fill="${pal.hex}" stroke="${opened ? '#fff3cf' : '#f5d283'}" stroke-width="${opened ? 2.6 : 1.6}"/>
+            <image href="${o.photo}" x="${pos.x - pos.r + 3.5}" y="${pos.y - pos.r + 3.5}" width="${(pos.r - 3.5) * 2}" height="${(pos.r - 3.5) * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})"/>
+            <circle cx="${pos.x}" cy="${pos.y}" r="${pos.r - 3.5}" fill="url(#gGlass)" pointer-events="none"/>
+            ${opened ? `<circle cx="${pos.x + pos.r - 5}" cy="${pos.y - pos.r + 6}" r="5.5" fill="#f5d283" stroke="#1a1106" stroke-width="1"/><text x="${pos.x + pos.r - 5}" y="${pos.y - pos.r + 9}" text-anchor="middle" font-size="7" fill="#1a1106" font-weight="bold">✓</text>` : ''}
+          </g>`;
+      });
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 500 650" class="w-full h-auto drop-shadow-[0_24px_45px_rgba(0,0,0,0.65)]">
+          <defs>
+            <linearGradient id="gPine1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1e6b4a"/><stop offset="55%" stop-color="#11452f"/><stop offset="100%" stop-color="#082418"/></linearGradient>
+            <linearGradient id="gPine2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#28805a"/><stop offset="50%" stop-color="#145238"/><stop offset="100%" stop-color="#0a2e1f"/></linearGradient>
+            <linearGradient id="gGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff5cc"/><stop offset="50%" stop-color="#f5d283"/><stop offset="100%" stop-color="#b58024"/></linearGradient>
+            <radialGradient id="gGlass" cx="32%" cy="26%" r="68%"><stop offset="0%" stop-color="#fff" stop-opacity="0.45"/><stop offset="42%" stop-color="#fff" stop-opacity="0.06"/><stop offset="100%" stop-color="#000" stop-opacity="0.28"/></radialGradient>
+            <radialGradient id="gStar" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff4c2" stop-opacity="0.75"/><stop offset="60%" stop-color="#f5d283" stop-opacity="0.2"/><stop offset="100%" stop-color="#f5d283" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gSnow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f4f8ff" stop-opacity="0.9"/><stop offset="70%" stop-color="#cadbf0" stop-opacity="0.5"/><stop offset="100%" stop-color="#cadbf0" stop-opacity="0"/></radialGradient>
+            ${clips}
+          </defs>
+          <ellipse cx="250" cy="605" rx="225" ry="38" fill="url(#gSnow)"/>
+          <rect x="224" y="540" width="52" height="68" rx="8" fill="#4a2c18" stroke="#2e1a0d" stroke-width="2"/>
+          <path d="M250 385 C175 435,95 495,58 552 C110 562,165 552,200 562 C230 570,270 570,300 562 C335 552,390 562,442 552 C405 495,325 435,250 385Z" fill="url(#gPine1)"/>
+          <path d="M250 300 C185 350,118 408,84 466 C135 476,185 466,215 476 C240 484,260 484,285 476 C315 466,365 476,416 466 C382 408,315 350,250 300Z" fill="url(#gPine2)"/>
+          <path d="M250 220 C195 268,140 322,112 378 C158 388,200 378,226 386 C245 392,255 392,274 386 C300 378,342 388,388 378 C360 322,305 268,250 220Z" fill="url(#gPine1)"/>
+          <path d="M250 148 C206 192,165 240,144 290 C182 298,215 290,236 296 C250 300,250 300,264 296 C285 290,318 298,356 290 C335 240,294 192,250 148Z" fill="url(#gPine2)"/>
+          <path d="M250 92 C222 132,195 172,178 214 C208 222,232 215,250 220 C268 215,292 222,322 214 C305 172,278 132,250 92Z" fill="url(#gPine1)"/>
+          <path d="M192 206 Q250 236 312 198 M156 284 Q248 328 348 278 M122 372 Q250 426 378 364 M94 460 Q252 522 408 452" fill="none" stroke="url(#gGold)" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
+          ${lightsSvg}${baubles}
+          <g class="star-btn" onclick="openLetter()">
+            <circle cx="250" cy="72" r="52" fill="url(#gStar)"/>
+            <g class="star-rays" opacity="0.55">
+              <line x1="250" y1="22" x2="250" y2="122" stroke="#fff3cf" stroke-width="1.5"/>
+              <line x1="200" y1="72" x2="300" y2="72" stroke="#fff3cf" stroke-width="1.5"/>
+              <line x1="215" y1="37" x2="285" y2="107" stroke="#f5d283" stroke-width="1.2"/>
+              <line x1="285" y1="37" x2="215" y2="107" stroke="#f5d283" stroke-width="1.2"/>
+            </g>
+            <polygon points="250,32 260,58 288,58 265,75 274,102 250,86 226,102 235,75 212,58 240,58" fill="url(#gGold)" stroke="#fff8de" stroke-width="1.5"/>
+            <circle cx="250" cy="71" r="6" fill="#fffdf2"/>
+          </g>
+        </svg>`;
+    }
+
+    function openGiftScreen(isPreview = false) {
+      document.getElementById('screenLogin').classList.add('hidden');
+      document.getElementById('screenAdmin').classList.add('hidden');
+      document.getElementById('screenGift').classList.remove('hidden');
+      document.getElementById('previewBar').classList.toggle('hidden', !isPreview);
+
+      document.getElementById('txtWelcomeYear').textContent = `Natal de ${appData.couple.year || '2026'}`;
+      document.getElementById('txtWelcomePartner').textContent = appData.couple.partnerName;
+      document.getElementById('txtWelcomeAuthor').textContent = appData.couple.authorName;
+      document.getElementById('txtHeaderCouple').textContent = `${appData.couple.authorName} & ${appData.couple.partnerName}`;
+
+      document.getElementById('viewWelcome').classList.remove('hidden');
+      document.getElementById('viewMain').classList.add('hidden');
+    }
+
+    function enterMainTree() {
+      burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 60);
+      document.getElementById('viewWelcome').classList.add('hidden');
+      document.getElementById('viewMain').classList.remove('hidden');
+      switchGiftTab('tree');
+      refreshGiftViews();
+      startCounter();
+    }
+
+    function switchGiftTab(tab) {
+      document.getElementById('tabTree').classList.toggle('hidden', tab !== 'tree');
+      document.getElementById('tabTime').classList.toggle('hidden', tab !== 'time');
+      document.getElementById('tabFinal').classList.toggle('hidden', tab !== 'final');
+
+      [['tree', 'navTree'], ['time', 'navTime'], ['final', 'navFinal']].forEach(([key, id]) => {
+        const b = document.getElementById(id);
+        const on = key === tab;
+        b.className = `px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition ${on ? 'btn-gold font-semibold' : 'font-medium text-amber-100/75 hover:text-gold-200'}`;
+        if (key === 'final' && !isComplete()) b.classList.add('hidden');
+      });
+    }
+
+    function isComplete() {
+      return wifeProgress.openedOrnaments.length >= 12 &&
+             wifeProgress.openedGifts.length >= appData.gifts.length &&
+             wifeProgress.letterOpened;
+    }
+
+    function refreshGiftViews() {
+      renderTreeSvg();
+      renderGiftsUnderTree();
+      updateStats();
+    }
+
+    function renderGiftsUnderTree() {
+      const boxStyles = [
+        { b: '#a61c31', l: '#cf2e44', r: '#f5d283' },
+        { b: '#124732', l: '#1f6b4b', r: '#f5d283' },
+        { b: '#1e3a6e', l: '#2c5399', r: '#faecc8' },
+        { b: '#7a2842', l: '#a6385b', r: '#f5d283' }
+      ];
+      const labels = { vale: 'Vale', bilhete: 'Bilhete', promessa: 'Promessa', pista: 'Pista' };
+      document.getElementById('giftsGrid').innerHTML = appData.gifts.map((g, i) => {
+        const st = boxStyles[i % boxStyles.length];
+        const opened = wifeProgress.openedGifts.includes(g.id);
+        return `
+          <button type="button" onclick="openGift('${escapeHtml(g.id)}')" class="gift-btn flex flex-col items-center focus:outline-none" style="animation-delay:${i * 0.25}s">
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24">
+              <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.5)]">
+                <rect x="16" y="42" width="68" height="48" rx="7" fill="${st.b}" stroke="#f5d283" stroke-width="1.5"/>
+                <rect x="44" y="42" width="12" height="48" fill="${st.r}"/>
+                <rect x="12" y="28" width="76" height="17" rx="5" fill="${st.l}" stroke="#f5d283" stroke-width="1.5"/>
+                <rect x="44" y="28" width="12" height="17" fill="${st.r}"/>
+                <path d="M50 28 C36 10,22 18,38 28 M50 28 C64 10,78 18,62 28" fill="none" stroke="${st.r}" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              ${opened ? '<span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-gold-300 text-night-950 text-xs font-bold flex items-center justify-center shadow">✓</span>' : '<span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-gold-300 animate-ping"></span>'}
+            </div>
+            <span class="mt-1 px-2.5 py-0.5 rounded-full bg-black/55 border border-gold-300/25 text-[11px] text-gold-200 font-medium">${labels[g.type] || 'Presente'}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function updateStats() {
+      document.getElementById('statOrnaments').textContent = `${wifeProgress.openedOrnaments.length}/12`;
+      document.getElementById('statGifts').textContent = `${wifeProgress.openedGifts.length}/${appData.gifts.length}`;
+      document.getElementById('statLetter').textContent = wifeProgress.letterOpened ? 'Lida ✓' : 'Fechada';
+
+      const done = isComplete();
+      document.getElementById('btnFinalWrap').classList.toggle('hidden', !done);
+      document.getElementById('navFinal').classList.toggle('hidden', !done);
+
+      if (done && !wifeProgress.celebrated) {
+        wifeProgress.celebrated = true;
+        persistProgress();
+        setTimeout(() => openFinalCelebration(true), 900);
+      }
+    }
+
+    function openBauble(idx) {
+      currentBaubleIdx = idx;
+      const o = appData.ornaments[idx];
+      const pal = BAUBLE_PALETTE.find(c => c.id === o.color) || BAUBLE_PALETTE[0];
+      document.getElementById('mBaubleIdx').textContent = `Bola ${idx + 1} de 12`;
+      document.getElementById('mBaubleRing').style.background = pal.ring;
+      document.getElementById('mBaubleImg').src = o.photo;
+      document.getElementById('mBaubleTitle').textContent = o.title || `Memória #${idx + 1}`;
+      document.getElementById('mBaublePhrase').textContent = o.phrase ? `"${o.phrase}"` : '';
+      document.getElementById('modalBauble').classList.remove('hidden');
+
+      if (!wifeProgress.openedOrnaments.includes(o.id)) {
+        wifeProgress.openedOrnaments.push(o.id);
+        burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 32);
+        renderTreeSvg();
+        updateStats();
+        persistProgress();
+      }
+    }
+
+    function moveBauble(dir) { openBauble((currentBaubleIdx + dir + 12) % 12); }
+
+    function openGift(id) {
+      const g = appData.gifts.find(x => x.id === id);
+      if (!g) return;
+      const modal = document.getElementById('modalGift');
+      const anim = document.getElementById('giftAnimStage');
+      const cont = document.getElementById('giftContentStage');
+      const lid = document.getElementById('giftLidEl');
+
+      modal.classList.remove('hidden');
+      anim.classList.remove('hidden');
+      cont.classList.add('hidden');
+      lid.classList.remove('lid-fly');
+      void lid.offsetWidth;
+      lid.classList.add('lid-fly');
+
+      setTimeout(() => {
+        burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 45);
+        anim.classList.add('hidden');
+        cont.innerHTML = buildGiftCard(g);
+        cont.classList.remove('hidden');
+        if (!wifeProgress.openedGifts.includes(g.id)) {
+          wifeProgress.openedGifts.push(g.id);
+          renderGiftsUnderTree();
+          updateStats();
+          persistProgress();
+        }
+      }, 740);
+    }
+
+    function buildGiftCard(g) {
+      const yr = escapeHtml(appData.couple.year || '2026');
+      const partner = escapeHtml(appData.couple.partnerName);
+      const author = escapeHtml(appData.couple.authorName);
+      const title = escapeHtml(g.title);
+      const note = escapeHtml(g.note);
+      const img = g.photo ? `<img src="${g.photo}" alt="Presente" class="w-full max-h-52 object-cover rounded-xl my-3 border border-amber-900/15"/>` : '';
+
+      if (g.type === 'pista') {
+        return `<div class="glass-panel rounded-3xl p-7 text-center border-2 border-gold-400/60">
+          <div class="text-3xl mb-2">🗝️✨</div>
+          <div class="text-[11px] uppercase tracking-[0.25em] text-gold-300 mb-2">Pista Secreta</div>
+          <h4 class="font-serif text-2xl text-gold-gradient font-bold mb-3">${title}</h4>
+          <p class="text-sm text-amber-100/90 leading-relaxed mb-5 whitespace-pre-line">${note}</p>${img}
+          <button type="button" onclick="closeModal('modalGift')" class="w-full py-3 rounded-xl btn-gold text-sm font-semibold">Vou procurar agora! 🎁</button>
+        </div>`;
+      }
+
+      const tag = g.type === 'vale' ? 'Vale Especial' : (g.type === 'promessa' ? 'Certificado de Promessa' : 'Bilhete de Natal');
+      return `<div class="paper-letter rounded-3xl p-6 sm:p-7 text-center border-2 border-gold-500">
+        <div class="text-[10px] uppercase tracking-[0.25em] text-velvet-600 font-bold">✦ ${tag} • Natal ${yr} ✦</div>
+        <h4 class="font-serif text-2xl font-bold text-stone-900 my-3">${title}</h4>
+        <p class="text-sm text-stone-700 leading-relaxed whitespace-pre-line mb-4">${note}</p>${img}
+        <div class="flex justify-between text-xs text-stone-600 border-t border-dashed border-amber-900/25 pt-3 mb-4">
+          <span>Para: <strong class="text-velvet-700">${partner}</strong></span>
+          <span>De: <strong class="text-velvet-700">${author}</strong></span>
+        </div>
+        <button type="button" onclick="closeModal('modalGift')" class="w-full py-2.5 rounded-xl btn-velvet text-xs sm:text-sm font-semibold">Guardar Presente ❤️</button>
+      </div>`;
+    }
+
+    function openLetter() {
+      document.getElementById('mLetterBadge').textContent = `Carta Guardada na Estrela • Natal ${appData.couple.year || '2026'}`;
+      document.getElementById('mLetterPartner').textContent = appData.couple.partnerName;
+      document.getElementById('mLetterSign').textContent = appData.letter.signature || appData.couple.authorName;
+
+      const paragraphs = String(appData.letter.text || '')
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      let html = paragraphs.map((p, i) => {
+        const formatted = escapeHtml(p).replace(/\n/g, '<br/>');
+        return `<p class="${i === 0 ? 'drop-cap' : ''}">${formatted}</p>`;
+      }).join('');
+
+      const validPhotos = (appData.letter.photos || []).filter(p => p && p.src);
+      if (validPhotos.length) {
+        const rots = ['-rotate-2', 'rotate-2', '-rotate-1'];
+        html += `<div class="grid grid-cols-1 sm:grid-cols-${Math.min(validPhotos.length, 3)} gap-4 pt-3">
+          ${validPhotos.map((ph, i) => `
+            <figure class="polaroid ${rots[i % rots.length]} rounded-sm text-center">
+              <img src="${ph.src}" alt="Foto da carta" class="w-full h-44 object-cover rounded-[2px]"/>
+              ${ph.caption ? `<figcaption class="font-script text-xl text-[#5c3c2e] mt-2 leading-tight">${escapeHtml(ph.caption)}</figcaption>` : ''}
+            </figure>`).join('')}
+        </div>`;
+      }
+
+      document.getElementById('mLetterBody').innerHTML = html;
+      document.getElementById('modalLetter').classList.remove('hidden');
+
+      if (!wifeProgress.letterOpened) {
+        wifeProgress.letterOpened = true;
+        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.25, 50);
+        updateStats();
+        persistProgress();
+      }
+    }
+
+    function openFinalCelebration(withFireworks = false) {
+      document.getElementById('txtFinalPartner').textContent = appData.couple.partnerName;
+      document.getElementById('txtFinalBody').textContent = appData.finalMessage;
+      document.getElementById('txtFinalAuthor').textContent = appData.couple.authorName;
+      switchGiftTab('final');
+      if (withFireworks) triggerFireworks();
+    }
+
+    // =========================================================================
+    // CONTADOR DE TEMPO ("NOSSO TEMPO")
+    // =========================================================================
+    function parseLocalStartDate(str) {
+      const m = String(str || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0);
+      return new Date(2023, 11, 1, 0, 0, 0);
+    }
+
+    function startCounter() {
+      clearInterval(counterTimer);
+      updateCounter();
+      counterTimer = setInterval(updateCounter, 1000);
+    }
+
+    function updateCounter() {
+      const start = parseLocalStartDate(appData.couple.startDate);
+      const now = new Date();
+      const diffMs = Math.max(0, now.getTime() - start.getTime());
+
+      // Cálculo de calendário (anos, meses, dias, horas, minutos, segundos)
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+      let hours = now.getHours() - start.getHours();
+      let mins = now.getMinutes() - start.getMinutes();
+      let secs = now.getSeconds() - start.getSeconds();
+
+      if (now < start) {
+        years = months = days = hours = mins = secs = 0;
+      } else {
+        if (secs < 0) { secs += 60; mins--; }
+        if (mins < 0) { mins += 60; hours--; }
+        if (hours < 0) { hours += 24; days--; }
+        if (days < 0) {
+          const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+          days += prevMonthDays;
+          months--;
+        }
+        if (months < 0) { months += 12; years--; }
+      }
+
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('tYears').textContent = years;
+      document.getElementById('tMonths').textContent = months;
+      document.getElementById('tDays').textContent = days;
+      document.getElementById('tHours').textContent = pad(hours);
+      document.getElementById('tMins').textContent = pad(mins);
+      document.getElementById('tSecs').textContent = pad(secs);
+
+      const totDays = Math.floor(diffMs / 86400000);
+      const totHours = Math.floor(diffMs / 3600000);
+      const totMins = Math.floor(diffMs / 60000);
+      document.getElementById('totDays').textContent = totDays.toLocaleString('pt-BR');
+      document.getElementById('totHours').textContent = totHours.toLocaleString('pt-BR');
+      document.getElementById('totMins').textContent = totMins.toLocaleString('pt-BR');
+
+      const fmtDate = start.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+      const weekday = start.toLocaleDateString('pt-BR', { weekday: 'long' });
+      document.getElementById('txtSinceDate').textContent = `Desde ${fmtDate}`;
+      document.getElementById('txtWeekday').textContent = `Nossa história começou em ${weekday}`;
+
+      const moon = calcMoonPhase(start);
+      document.getElementById('moonIconWrap').innerHTML = moon.svg;
+      document.getElementById('txtMoonName').textContent = moon.name;
+
+      // Próximo aniversário anual
+      const nextYearNum = Math.max(1, years + 1);
+      const prevAnniv = new Date(start.getFullYear() + nextYearNum - 1, start.getMonth(), start.getDate());
+      const nextAnniv = new Date(start.getFullYear() + nextYearNum, start.getMonth(), start.getDate());
+      const span = Math.max(1, nextAnniv.getTime() - prevAnniv.getTime());
+      const pct = Math.min(100, Math.max(0, ((now.getTime() - prevAnniv.getTime()) / span) * 100));
+      const daysLeft = Math.max(0, Math.ceil((nextAnniv.getTime() - now.getTime()) / 86400000));
+
+      document.getElementById('txtMilestoneName').textContent = `${nextYearNum} ${nextYearNum === 1 ? 'ano' : 'anos'} juntos`;
+      document.getElementById('txtMilestoneLeft').textContent = daysLeft === 0 ? 'É hoje! 🎉' : `Faltam ${daysLeft} ${daysLeft === 1 ? 'dia' : 'dias'}`;
+      document.getElementById('barMilestone').style.width = `${pct.toFixed(1)}%`;
+    }
+
+    // =========================================================================
+    // PAINEL ADMIN (ESTÚDIO DE PERSONALIZAÇÃO)
+    // =========================================================================
+    const ADMIN_STEPS = [
+      { id: 'couple',  label: '1. Casal & Música' },
+      { id: 'baubles', label: '2. 12 Bolas' },
+      { id: 'gifts',   label: '3. Presentes' },
+      { id: 'letter',  label: '4. Carta & Fotos' },
+      { id: 'final',   label: '5. Final' },
+      { id: 'publish', label: '6. Salvar / GitHub' }
+    ];
+
+    function openAdminScreen() {
+      document.getElementById('screenLogin').classList.add('hidden');
+      document.getElementById('screenGift').classList.add('hidden');
+      document.getElementById('previewBar').classList.add('hidden');
+      document.getElementById('screenAdmin').classList.remove('hidden');
+      updateAdminStatusBadge();
+      renderAdminStep();
+    }
+
+    function enterPreview() {
+      saveLocalDraft(true);
+      activeRole = 'preview';
+      openGiftScreen(true);
+    }
+
+    function exitPreview() {
+      clearInterval(counterTimer);
+      activeRole = 'admin';
+      openAdminScreen();
+    }
+
+    function goAdminStep(idx) {
+      adminStep = Math.max(0, Math.min(ADMIN_STEPS.length - 1, idx));
+      renderAdminStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepAdmin(delta) { goAdminStep(adminStep + delta); }
+
+    function renderAdminStep() {
+      const tabsEl = document.getElementById('adminTabs');
+      tabsEl.innerHTML = ADMIN_STEPS.map((st, i) => `
+        <button type="button" onclick="goAdminStep(${i})"
+          class="shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition ${i === adminStep ? 'btn-gold' : 'glass-soft text-amber-100/80 hover:bg-white/10'}">
+          ${st.label}
+        </button>`).join('');
+
+      document.getElementById('btnAdminPrev').classList.toggle('invisible', adminStep === 0);
+      document.getElementById('btnAdminNext').classList.toggle('invisible', adminStep === ADMIN_STEPS.length - 1);
+
+      const body = document.getElementById('adminBody');
+      if (adminStep === 0) body.innerHTML = tplAdminCouple();
+      else if (adminStep === 1) body.innerHTML = tplAdminBaubles();
+      else if (adminStep === 2) body.innerHTML = tplAdminGifts();
+      else if (adminStep === 3) body.innerHTML = tplAdminLetter();
+      else if (adminStep === 4) body.innerHTML = tplAdminFinal();
+      else body.innerHTML = tplAdminPublish();
+    }
+
+    function tplAdminCouple() {
+      const c = appData.couple;
+      const m = appData.music;
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient">Informações do Casal</h2>
+            <p class="text-xs text-amber-100/70 mt-1">Estes nomes e datas aparecem na tela de abertura, na carta e no contador ao vivo.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gold-300 font-semibold mb-1.5">Seu nome (quem dá o presente)</label>
+              <input type="text" value="${escapeHtml(c.authorName)}" oninput="updateCouple('authorName', this.value)" class="w-full field-dark rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-gold-300 font-semibold mb-1.5">Nome de quem recebe</label>
+              <input type="text" value="${escapeHtml(c.partnerName)}" oninput="updateCouple('partnerName', this.value)" class="w-full field-dark rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-gold-300 font-semibold mb-1.5">Data de início do relacionamento</label>
+              <input type="date" value="${escapeHtml(c.startDate)}" oninput="updateCouple('startDate', this.value)" class="w-full field-dark rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-gold-300 font-semibold mb-1.5">Ano do Natal</label>
+              <input type="text" maxlength="6" value="${escapeHtml(c.year)}" oninput="updateCouple('year', this.value)" class="w-full field-dark rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-gold-300/15 space-y-4">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-gold-200">Trilha Sonora</h3>
+              <p class="text-xs text-amber-100/70">Escolha uma das melodias originais de caixinha de música ou envie um arquivo MP3 leve (até 5 MB).</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${AudioManager.tracks.map((tr, i) => `
+                <button type="button" onclick="selectSynthTrack(${i})"
+                  class="p-3 rounded-2xl text-left border transition ${(!m.customAudioData && Number(m.trackIndex) === i) ? 'border-gold-300 bg-gold-400/15' : 'border-gold-300/20 glass-soft hover:bg-white/10'}">
+                  <div class="text-xs font-semibold text-gold-200">🎵 ${tr.name}</div>
+                  <div class="text-[11px] text-amber-100/60 mt-0.5">Melodia instrumental</div>
+                </button>`).join('')}
+            </div>
+
+            <div class="glass-soft rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs">
+                <p class="font-semibold text-gold-200">Música personalizada (MP3 / OGG / M4A)</p>
+                <p class="text-amber-100/65 mt-0.5">${m.customAudioData ? `Ativa: <strong>${escapeHtml(m.customAudioName || 'Música enviada')}</strong>` : 'Nenhum arquivo enviado (usando caixinha de música).'}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="px-3.5 py-2 rounded-xl btn-gold text-xs font-semibold cursor-pointer">
+                  Enviar áudio
+                  <input type="file" accept="audio/*" class="hidden" onchange="handleMusicUpload(this.files[0])" />
+                </label>
+                ${m.customAudioData ? `<button type="button" onclick="removeCustomAudio()" class="px-3 py-2 rounded-xl bg-rose-950/70 border border-rose-500/35 text-xs text-rose-200">Remover</button>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-soft rounded-2xl p-4 border-gold-300/25 text-xs text-amber-100/80 flex items-start gap-3">
+            <span class="text-lg">🔐</span>
+            <div>
+              <strong class="text-gold-200">Segurança do Login:</strong> por segurança, os usuários e senhas da conta da presenteada e do administrador só podem ser alterados diretamente no código-fonte (objeto <code class="text-gold-300">CONFIG_ACESSO</code> no arquivo <code class="text-gold-300">index.html</code>).
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function tplAdminBaubles() {
+      return `
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient">As 12 Bolas da Árvore</h2>
+            <p class="text-xs text-amber-100/70 mt-1">Cada bola guarda uma foto, um título, uma frase especial e uma cor de acabamento. As fotos são otimizadas automaticamente para abrir rápido no celular.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${appData.ornaments.map((o, i) => `
+              <div class="glass-soft rounded-2xl p-4 space-y-3 border border-gold-300/20">
+                <div class="flex items-center gap-3">
+                  <div class="relative shrink-0">
+                    <img src="${o.photo}" alt="Bola ${i + 1}" class="w-16 h-16 rounded-full object-cover border-2 border-gold-300/70 bg-black/40" />
+                    <span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-gold-400 text-night-950 text-[10px] font-bold flex items-center justify-center">${i + 1}</span>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <label class="inline-block px-3 py-1.5 rounded-lg btn-gold text-[11px] font-semibold cursor-pointer">
+                      📷 Trocar Foto
+                      <input type="file" accept="image/*" class="hidden" onchange="handleOrnamentPhoto(${i}, this.files[0])" />
+                    </label>
+                    <div class="flex items-center gap-1.5 mt-2">
+                      ${BAUBLE_PALETTE.map(p => `
+                        <button type="button" onclick="updateOrnamentColor(${i}, '${p.id}')" title="${p.name}"
+                          class="w-5 h-5 rounded-full border-2 transition ${o.color === p.id ? 'border-white scale-110' : 'border-transparent opacity-70 hover:opacity-100'}"
+                          style="background:${p.hex}"></button>`).join('')}
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <input type="text" value="${escapeHtml(o.title)}" placeholder="Título da memória"
+                    oninput="updateOrnamentField(${i}, 'title', this.value)"
+                    class="w-full field-dark rounded-xl px-3 py-2 text-xs font-semibold" />
+                </div>
+                <div>
+                  <textarea rows="2" placeholder="Frase especial desta lembrança..."
+                    oninput="updateOrnamentField(${i}, 'phrase', this.value)"
+                    class="w-full field-dark rounded-xl px-3 py-2 text-xs resize-none">${escapeHtml(o.phrase)}</textarea>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function tplAdminGifts() {
+      const types = [
+        { v: 'vale', l: 'Vale Especial' },
+        { v: 'bilhete', l: 'Bilhete de Natal' },
+        { v: 'promessa', l: 'Certificado de Promessa' },
+        { v: 'pista', l: 'Pista Secreta (Presente Físico)' }
+      ];
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient">Presentes Embaixo da Árvore</h2>
+              <p class="text-xs text-amber-100/70 mt-1">Crie vales, bilhetes, promessas ou pistas para presentes reais (recomendado de 1 a 6 presentes).</p>
+            </div>
+            <button type="button" onclick="addGift()" class="px-4 py-2 rounded-xl btn-gold text-xs font-semibold">+ Novo Presente</button>
+          </div>
+
+          <div class="space-y-4">
+            ${appData.gifts.map((g, i) => `
+              <div class="glass-soft rounded-2xl p-4 space-y-3 border border-gold-300/20">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-gold-300 uppercase tracking-wider">🎁 Presente #${i + 1}</span>
+                  ${appData.gifts.length > 1 ? `<button type="button" onclick="removeGift(${i})" class="text-xs text-rose-300 hover:text-rose-200">Remover</button>` : ''}
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] text-amber-100/70 mb-1">Tipo de cartão</label>
+                    <select onchange="updateGiftField(${i}, 'type', this.value)" class="w-full field-dark rounded-xl px-3 py-2 text-xs">
+                      ${types.map(t => `<option value="${t.v}" ${g.type === t.v ? 'selected' : ''}>${t.l}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-amber-100/70 mb-1">Título do presente</label>
+                    <input type="text" value="${escapeHtml(g.title)}" oninput="updateGiftField(${i}, 'title', this.value)"
+                      class="w-full field-dark rounded-xl px-3 py-2 text-xs" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] text-amber-100/70 mb-1">Mensagem / detalhes</label>
+                  <textarea rows="2" oninput="updateGiftField(${i}, 'note', this.value)"
+                    class="w-full field-dark rounded-xl px-3 py-2 text-xs">${escapeHtml(g.note)}</textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  ${g.photo ? `<img src="${g.photo}" alt="Foto do presente" class="w-16 h-12 object-cover rounded-lg border border-gold-300/40" />` : ''}
+                  <label class="px-3 py-1.5 rounded-lg glass-soft hover:bg-white/10 text-[11px] text-gold-200 cursor-pointer">
+                    📷 ${g.photo ? 'Trocar foto opcional' : 'Adicionar foto opcional'}
+                    <input type="file" accept="image/*" class="hidden" onchange="handleGiftPhoto(${i}, this.files[0])" />
+                  </label>
+                  ${g.photo ? `<button type="button" onclick="removeGiftPhoto(${i})" class="text-[11px] text-rose-300">Remover foto</button>` : ''}
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function tplAdminLetter() {
+      const l = appData.letter;
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient">Carta Guardada na Estrela</h2>
+            <p class="text-xs text-amber-100/70 mt-1">Esta carta abre quando ela tocar na estrela dourada no topo da árvore. Separe parágrafos com uma linha em branco.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs text-gold-300 font-semibold mb-1.5">Texto da Carta</label>
+              <textarea rows="8" oninput="updateLetterField('text', this.value)"
+                class="w-full field-dark rounded-2xl px-4 py-3 text-sm leading-relaxed">${escapeHtml(l.text)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-gold-300 font-semibold mb-1.5">Assinatura</label>
+              <input type="text" value="${escapeHtml(l.signature)}" oninput="updateLetterField('signature', this.value)"
+                class="w-full sm:w-80 field-dark rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-gold-300/15 space-y-3">
+            <h3 class="font-serif text-lg font-bold text-gold-200">Fotos Polaroid na Carta (até 3 opcionais)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${l.photos.slice(0, 3).map((ph, i) => `
+                <div class="glass-soft rounded-2xl p-3 space-y-2.5">
+                  <div class="h-36 rounded-xl bg-black/35 border border-gold-300/20 overflow-hidden flex items-center justify-center">
+                    ${ph.src ? `<img src="${ph.src}" alt="Polaroid ${i + 1}" class="w-full h-full object-cover" />` : `<span class="text-xs text-amber-100/45">Sem foto #${i + 1}</span>`}
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <label class="px-2.5 py-1.5 rounded-lg btn-gold text-[11px] font-semibold cursor-pointer">
+                      📷 Escolher
+                      <input type="file" accept="image/*" class="hidden" onchange="handleLetterPhoto(${i}, this.files[0])" />
+                    </label>
+                    ${ph.src ? `<button type="button" onclick="removeLetterPhoto(${i})" class="text-[11px] text-rose-300">Remover</button>` : ''}
+                  </div>
+                  <input type="text" value="${escapeHtml(ph.caption)}" placeholder="Legenda da foto..."
+                    oninput="updateLetterPhotoCaption(${i}, this.value)"
+                    class="w-full field-dark rounded-lg px-2.5 py-1.5 text-xs" />
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function tplAdminFinal() {
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient">Mensagem de Celebração Final</h2>
+            <p class="text-xs text-amber-100/70 mt-1">Exibida com fogos de artifício depois que todas as 12 bolas, todos os presentes e a carta forem abertos.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gold-300 font-semibold mb-1.5">Mensagem Final</label>
+            <textarea rows="5" oninput="updateFinalMsg(this.value)"
+              class="w-full field-dark rounded-2xl px-4 py-3 text-sm leading-relaxed">${escapeHtml(appData.finalMessage)}</textarea>
+          </div>
+
+          <div class="pt-5 border-t border-gold-300/15 flex flex-wrap items-center justify-between gap-3 glass-soft rounded-2xl p-4">
+            <div class="text-xs">
+              <p class="font-semibold text-gold-200">Progresso de abertura (neste navegador)</p>
+              <p class="text-amber-100/65 mt-0.5">Se você testou abrir as bolas e presentes, clique ao lado para zerar o progresso.</p>
+            </div>
+            <button type="button" onclick="resetProgress()" class="px-4 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900/70 border border-rose-500/35 text-xs text-rose-200 transition">
+              🔄 Zerar Progresso
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function tplAdminPublish() {
+      const gh = getGitHubCfg();
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-gradient">Salvar e Publicar no GitHub Pages</h2>
+            <p class="text-xs text-amber-100/75 mt-1 leading-relaxed">
+              No GitHub Pages, o site é estático. Para que tudo que você editou como administrador fique salvo permanentemente e apareça em qualquer celular ou computador, publique usando a <strong>Opção 1 (direto pelo painel)</strong> ou a <strong>Opção 2 (upload manual)</strong>.
+            </p>
+          </div>
+
+          <!-- Opção 1: Publicação Direta via GitHub API -->
+          <div class="glass-soft rounded-2xl p-5 border border-gold-300/35 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-lg font-bold text-gold-200">☁️ Opção 1: Salvar direto no GitHub (1 clique)</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-400/35 text-[10px] text-emerald-300 font-semibold">Recomendado</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] text-gold-300 font-semibold mb-1">Usuário do GitHub</label>
+                <input id="ghOwner" type="text" value="${escapeHtml(gh.owner)}" placeholder="ex: seunome" class="w-full field-dark rounded-xl px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gold-300 font-semibold mb-1">Nome do Repositório</label>
+                <input id="ghRepo" type="text" value="${escapeHtml(gh.repo)}" placeholder="ex: arvore-de-natal" class="w-full field-dark rounded-xl px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gold-300 font-semibold mb-1">Branch</label>
+                <input id="ghBranch" type="text" value="${escapeHtml(gh.branch || 'main')}" placeholder="main" class="w-full field-dark rounded-xl px-3 py-2 text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] text-gold-300 font-semibold">Personal Access Token (salvo apenas no seu navegador)</label>
+                ${gh.token ? `<button type="button" onclick="clearGitHubToken()" class="text-[11px] text-rose-300 hover:underline">Limpar token salvo</button>` : ''}
+              </div>
+              <input id="ghToken" type="password" value="${escapeHtml(gh.token)}" placeholder="github_pat_..." class="w-full field-dark rounded-xl px-3 py-2 text-xs" />
+            </div>
+
+            <details class="text-xs text-amber-100/75 bg-black/25 rounded-xl p-3 border border-gold-300/15">
+              <summary class="cursor-pointer font-semibold text-gold-200">Como gerar o Token seguro em 30 segundos?</summary>
+              <ol class="list-decimal pl-5 mt-2 space-y-1">
+                <li>No GitHub, acesse <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+                <li>Clique em <strong>Generate new token</strong> e selecione <strong>Only select repositories</strong> (escolha só o repositório da árvore).</li>
+                <li>Em <strong>Repository permissions → Contents</strong>, marque <strong>Read and write</strong>.</li>
+                <li>Gere, copie o token e cole no campo acima. Ele fica salvo apenas no seu navegador e nunca é enviado no <code>dados.json</code>.</li>
+              </ol>
+            </details>
+
+            <button id="btnPublishGh" type="button" onclick="publishToGitHub()" class="w-full btn-gold rounded-xl py-3 text-sm font-semibold">
+              ☁️ Salvar direto no GitHub agora
+            </button>
+
+            <div id="ghPublishLog" class="hidden text-xs bg-black/35 border border-gold-300/20 rounded-xl p-3 text-amber-100 leading-relaxed"></div>
+          </div>
+
+          <!-- Opção 2: Manual / Sem Token -->
+          <div class="glass-soft rounded-2xl p-5 border border-gold-300/20 space-y-3">
+            <h3 class="font-serif text-lg font-bold text-gold-200">📥 Opção 2: Exportação Manual (sem precisar de Token)</h3>
+            <p class="text-xs text-amber-100/70">Baixe o arquivo pronto e suba no seu repositório do GitHub (<em>Add file → Upload files</em>).</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" onclick="downloadDadosJson()" class="px-4 py-3 rounded-xl glass-soft hover:bg-white/10 border border-gold-300/35 text-xs font-semibold text-gold-200 transition">
+                📄 Baixar dados.json (colocar junto do index.html)
+              </button>
+              <button type="button" onclick="downloadStandaloneHtml()" class="px-4 py-3 rounded-xl glass-soft hover:bg-white/10 border border-gold-300/35 text-xs font-semibold text-gold-200 transition">
+                📦 Baixar index.html completo (tudo em 1 arquivo)
+              </button>
+            </div>
+          </div>
+
+          <!-- Backup e Restauração -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <label class="px-4 py-2 rounded-xl glass-soft hover:bg-white/10 text-xs text-amber-100 cursor-pointer">
+              📂 Importar backup (dados.json)
+              <input type="file" accept=".json,application/json" class="hidden" onchange="importDadosJson(this.files[0]); this.value='';" />
+            </label>
+            <button type="button" onclick="reloadFromRemote()" class="px-4 py-2 rounded-xl glass-soft hover:bg-white/10 text-xs text-amber-100/80">
+              🔄 Recarregar versão do GitHub
+            </button>
+          </div>
+        </div>`;
+    }
+
+    // --- Handlers de edição do Admin ---
+    function updateCouple(field, val) {
+      appData.couple[field] = val;
+      scheduleDraftSave();
+    }
+
+    function selectSynthTrack(idx) {
+      appData.music.trackIndex = idx;
+      appData.music.customAudioData = null;
+      appData.music.customAudioName = '';
+      saveLocalDraft(true);
+      AudioManager.restartWithSettings();
+      renderAdminStep();
+    }
+
+    function handleMusicUpload(file) {
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('Escolha um áudio de até 5 MB para manter o site leve no GitHub Pages.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        appData.music.customAudioData = e.target.result;
+        appData.music.customAudioName = file.name.replace(/\.[^.]+$/, '');
+        saveLocalDraft(false);
+        AudioManager.restartWithSettings();
+        renderAdminStep();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeCustomAudio() {
+      appData.music.customAudioData = null;
+      appData.music.customAudioName = '';
+      saveLocalDraft(true);
+      AudioManager.restartWithSettings();
+      renderAdminStep();
+    }
+
+    function updateOrnamentField(idx, field, val) {
+      appData.ornaments[idx][field] = val;
+      scheduleDraftSave();
+    }
+
+    function updateOrnamentColor(idx, colorId) {
+      appData.ornaments[idx].color = colorId;
+      saveLocalDraft(true);
+      renderAdminStep();
+    }
+
+    async function handleOrnamentPhoto(idx, file) {
+      if (!file) return;
+      try {
+        appData.ornaments[idx].photo = await compressPhoto(file, 520, 0.78);
+        saveLocalDraft(true);
+        renderAdminStep();
+        showToast(`Foto da bola ${idx + 1} atualizada!`, 'success');
+      } catch (err) {
+        showToast('Não foi possível processar esta imagem.', 'error');
+      }
+    }
+
+    function addGift() {
+      if (appData.gifts.length >= 6) {
+        showToast('Limite de 6 presentes atingido.', 'info');
+        return;
+      }
+      appData.gifts.push({
+        id: 'g_' + Date.now(),
+        type: 'vale',
+        title: 'Novo Presente Especial',
+        note: 'Escreva aqui a surpresa ou mensagem deste presente.',
+        photo: ''
+      });
+      saveLocalDraft(true);
+      renderAdminStep();
+    }
+
+    function removeGift(idx) {
+      askConfirm('Remover presente?', 'Tem certeza que deseja excluir este presente da árvore?', () => {
+        appData.gifts.splice(idx, 1);
+        saveLocalDraft(true);
+        renderAdminStep();
+      });
+    }
+
+    function updateGiftField(idx, field, val) {
+      appData.gifts[idx][field] = val;
+      scheduleDraftSave();
+    }
+
+    async function handleGiftPhoto(idx, file) {
+      if (!file) return;
+      try {
+        appData.gifts[idx].photo = await compressPhoto(file, 600, 0.78);
+        saveLocalDraft(true);
+        renderAdminStep();
+        showToast('Foto adicionada ao presente!', 'success');
+      } catch (err) {
+        showToast('Não foi possível processar esta imagem.', 'error');
+      }
+    }
+
+    function removeGiftPhoto(idx) {
+      appData.gifts[idx].photo = '';
+      saveLocalDraft(true);
+      renderAdminStep();
+    }
+
+    function updateLetterField(field, val) {
+      appData.letter[field] = val;
+      scheduleDraftSave();
+    }
+
+    async function handleLetterPhoto(idx, file) {
+      if (!file) return;
+      try {
+        appData.letter.photos[idx].src = await compressPhoto(file, 640, 0.8);
+        saveLocalDraft(true);
+        renderAdminStep();
+        showToast('Foto adicionada à carta!', 'success');
+      } catch (err) {
+        showToast('Não foi possível processar esta imagem.', 'error');
+      }
+    }
+
+    function removeLetterPhoto(idx) {
+      appData.letter.photos[idx].src = '';
+      appData.letter.photos[idx].caption = '';
+      saveLocalDraft(true);
+      renderAdminStep();
+    }
+
+    function updateLetterPhotoCaption(idx, val) {
+      appData.letter.photos[idx].caption = val;
+      scheduleDraftSave();
+    }
+
+    function updateFinalMsg(val) {
+      appData.finalMessage = val;
+      scheduleDraftSave();
+    }
+
+    function resetProgress() {
+      askConfirm('Zerar progresso?', 'Todas as bolas, presentes e a carta voltarão ao estado "não aberto" neste navegador.', () => {
+        wifeProgress = { openedOrnaments: [], openedGifts: [], letterOpened: false, celebrated: false };
+        persistProgress();
+        showToast('Progresso zerado com sucesso!', 'success');
+      });
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      CLEAN_DOC_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      setupSky();
+      window.addEventListener('resize', setupSky);
+      renderLoop();
+      bindLoginEvents();
+      await loadAllData();
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['modalBauble', 'modalGift', 'modalLetter', 'modalConfirm'].forEach(closeModal);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
